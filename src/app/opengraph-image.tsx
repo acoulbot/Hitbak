@@ -12,7 +12,7 @@ export default function OGImage() {
     (
       <div
         style={{
-          background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)",
+          background: "linear-gradient(135deg, #2C1810 0%, #4A2C1A 50%, #8B5E3C 100%)",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -34,17 +34,17 @@ export default function OGImage() {
             style={{
               width: "80px",
               height: "80px",
-              background: "#e94560",
+              background: "#D4A574",
               borderRadius: "20px",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: "40px",
-              color: "white",
+              color: "#2C1810",
               fontWeight: 800,
             }}
           >
-            TH
+            TT
           </div>
           <div
             style={{
@@ -54,7 +54,7 @@ export default function OGImage() {
               letterSpacing: "-2px",
             }}
           >
-            ТОПХИТ
+            ТАБАКОТОП
           </div>
         </div>
         <div
@@ -66,7 +66,7 @@ export default function OGImage() {
             lineHeight: 1.4,
           }}
         >
-          Интернет-магазин товаров оптом и в розницу
+          Табачная продукция оптом и в розницу
         </div>
         <div
           style={{
@@ -75,7 +75,7 @@ export default function OGImage() {
             marginTop: "16px",
           }}
         >
-          tophitt.ru
+          tabakotop.ru
         </div>
       </div>
     ),

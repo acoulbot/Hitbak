@@ -12,17 +12,11 @@ export default function StockAlertButton({ productId }: StockAlertButtonProps) {
   const [loading, setLoading] = useState(false);
 
   const subscribe = async () => {
-    const token = localStorage.getItem("userToken");
-    if (!token) {
-      showToast("Авторизуйтесь, чтобы подписаться на уведомление");
-      window.location.href = "/account";
-      return;
-    }
     setLoading(true);
     try {
       const res = await fetch("/api/stock-alert", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productId }),
       });
       const data = await res.json();

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useRef, startTransition } from "react";
+import { useState, useRef } from "react";
 import { showToast } from "@/components/Toast";
 
 interface ProductCardProps {
@@ -35,27 +35,17 @@ export default function ProductCard({
 }: ProductCardProps) {
   const [added, setAdded] = useState(false);
   const cartBtnRef = useRef<HTMLButtonElement>(null);
-  const [inCompare, setInCompare] = useState(false);
-  const [inWishlist, setInWishlist] = useState(false);
-  const [wishlistLoading, setWishlistLoading] = useState(false);
 
-  useEffect(() => {
-    const list: { id: string }[] = JSON.parse(localStorage.getItem("compare") || "[]");
-    const wishlist: string[] = JSON.parse(localStorage.getItem("wishlist") || "[]");
-    startTransition(() => {
-      setInCompare(list.some((p) => p.id === id));
-      setInWishlist(wishlist.includes(id));
-    });
-  }, [id]);
+  const addToCart = () => {
+    const cart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
+    const idx = cart.findIndex((i: { productId: string }) => i.productId === id);
+    if (idx >= 0) {
+      cart[idx].quantity += 1;
+    } else {
+      cart.push({ productId: id, name, price, quantity: 1, image });
+    }
+    localStorage.setItem("guest_cart", JSON.stringify(cart));
 
-  const addToCart = async () => {
-    const token = localStorage.getItem("userToken");
-    if (!token) { window.location.href = "/account"; return; }
-    await fetch("/api/user/cart", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ productId: id, quantity: 1 }),
-    });
     if (cartBtnRef.current) {
       const cartIcon = document.getElementById("cart-icon");
       if (cartIcon) {
@@ -75,46 +65,6 @@ export default function ProductCard({
     setAdded(true);
     showToast(`${name.slice(0, 30)}${name.length > 30 ? "..." : ""} добавлен в корзину`);
     setTimeout(() => setAdded(false), 2000);
-  };
-
-  const toggleCompare = () => {
-    const list: { id: string; name: string }[] = JSON.parse(localStorage.getItem("compare") || "[]");
-    if (inCompare) {
-      localStorage.setItem("compare", JSON.stringify(list.filter((p) => p.id !== id)));
-      setInCompare(false);
-    } else {
-      list.push({ id, name });
-      localStorage.setItem("compare", JSON.stringify(list));
-      setInCompare(true);
-    }
-  };
-
-  const toggleWishlist = async () => {
-    const token = localStorage.getItem("userToken");
-    if (!token) { window.location.href = "/account"; return; }
-    setWishlistLoading(true);
-    try {
-      const res = await fetch("/api/user/wishlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ productId: id }),
-      });
-      const data = await res.json();
-      const wishlist: string[] = JSON.parse(localStorage.getItem("wishlist") || "[]");
-      if (data.action === "added") {
-        wishlist.push(id);
-        setInWishlist(true);
-        showToast("Добавлено в избранное");
-      } else {
-        const filtered = wishlist.filter((wid) => wid !== id);
-        localStorage.setItem("wishlist", JSON.stringify(filtered));
-        setInWishlist(false);
-        showToast("Удалено из избранного");
-      }
-      localStorage.setItem("wishlist", JSON.stringify(data.action === "added" ? wishlist : wishlist.filter((wid) => wid !== id)));
-    } catch {} finally {
-      setWishlistLoading(false);
-    }
   };
 
   const stars = rating ?? 0;
@@ -155,18 +105,6 @@ export default function ProductCard({
             </span>
           )}
         </div>
-
-        {/* Wishlist heart */}
-        <button
-          onClick={toggleWishlist}
-          disabled={wishlistLoading}
-          className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center shadow-sm transition-all opacity-0 group-hover:opacity-100 sm:opacity-100"
-        >
-          <svg className={`w-4 h-4 sm:w-5 sm:h-5 transition-colors ${inWishlist ? "text-danger fill-danger" : "text-text-gray hover:text-danger"}`}
-            fill={inWishlist ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-          </svg>
-        </button>
       </div>
 
       <Link href={`/product/${slug}`} className="block">
@@ -204,41 +142,21 @@ export default function ProductCard({
 
       <div className="mt-auto">
         <div className="flex items-baseline gap-1 sm:gap-2">
-          <span className="text-base sm:text-lg font-bold text-text-dark">{price.toLocaleString("ru-RU")} ₽</span>
+          <span className="text-base sm:text-lg font-bold text-text-dark">{price.toLocaleString("ru-RU")} &#8381;</span>
         </div>
         {oldPrice && (
-          <span className="text-xs sm:text-sm text-text-light line-through">{oldPrice.toLocaleString("ru-RU")} ₽</span>
+          <span className="text-xs sm:text-sm text-text-light line-through">{oldPrice.toLocaleString("ru-RU")} &#8381;</span>
         )}
       </div>
 
       {/* Action buttons */}
-      <div className="mt-2 sm:mt-3 space-y-1.5 sm:space-y-2">
+      <div className="mt-2 sm:mt-3">
         <button ref={cartBtnRef} onClick={addToCart} disabled={inStock === 0}
           className={`w-full text-xs sm:text-sm font-medium py-2 sm:py-2.5 rounded-lg transition-all duration-200 ${
             added ? "bg-success text-white animate-bounce-in" : inStock === 0 ? "bg-gray-200 text-text-gray cursor-not-allowed" : "bg-primary hover:bg-primary-dark text-white active:scale-95"
           }`}>
           {added ? "Добавлено!" : inStock === 0 ? "Нет в наличии" : "В корзину"}
         </button>
-
-        <div className="flex gap-1.5 sm:gap-2">
-          <button onClick={toggleCompare}
-            className={`flex-1 flex items-center justify-center gap-1 text-xs py-1.5 sm:py-2 rounded-lg border transition-colors ${
-              inCompare ? "border-primary text-primary bg-primary/5" : "border-border text-text-gray hover:text-primary hover:border-primary"
-            }`}>
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-            <span className="hidden sm:inline">{inCompare ? "В сравнении" : "Сравнить"}</span>
-          </button>
-
-          <Link href="/wholesale"
-            className="flex-1 flex items-center justify-center gap-1 text-xs py-1.5 sm:py-2 rounded-lg border border-border text-text-gray hover:text-primary hover:border-primary transition-colors">
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span className="hidden sm:inline">Оптом</span>
-          </Link>
-        </div>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import AddToCartButton, { AddPackButton } from "@/components/AddToCartButton";
-import CompareButton from "@/components/CompareButton";
+
 import ProductGallery from "@/components/ProductGallery";
 import CategoryTracker from "@/components/CategoryTracker";
 import ProductReviews from "@/components/ProductReviews";
@@ -29,16 +29,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     include: { category: true },
   });
   if (!product) return {};
-  const suffix = " — купить в ТОПХИТ";
+  const suffix = " — купить в ТАБАКОТОП";
   const maxNameLen = 70 - suffix.length;
   const trimmedName = product.name.length > maxNameLen ? product.name.slice(0, maxNameLen - 1) + "…" : product.name;
   const title = `${trimmedName}${suffix}`;
   const description = product.description
     ? product.description.slice(0, 155).replace(/\s+\S*$/, "") + "…"
-    : `${product.name} по цене ${product.price} ₽. ${product.brand ? `Бренд: ${product.brand}.` : ""} Купить в интернет-магазине ТОПХИТ с доставкой.`;
+    : `${product.name} по цене ${product.price} ₽. ${product.brand ? `Бренд: ${product.brand}.` : ""} Купить в интернет-магазине ТАБАКОТОП с доставкой.`;
   const keywords = product.tags
     ? product.tags
-    : [product.name, product.brand, product.category.name, "купить", "ТОПХИТ"].filter(Boolean).join(", ");
+    : [product.name, product.brand, product.category.name, "купить", "ТАБАКОТОП"].filter(Boolean).join(", ");
   return {
     title,
     description,
@@ -48,10 +48,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       type: "website",
       locale: "ru_RU",
-      url: `https://tophitt.ru/product/${slug}`,
+      url: `https://tabakotop.ru/product/${slug}`,
       images: product.image ? [{ url: product.image }] : [],
     },
-    alternates: { canonical: `https://tophitt.ru/product/${slug}` },
+    alternates: { canonical: `https://tabakotop.ru/product/${slug}` },
   };
 }
 
@@ -85,9 +85,9 @@ export default async function ProductPage({ params }: PageProps) {
   const priceValidUntil = new Date();
   priceValidUntil.setFullYear(priceValidUntil.getFullYear() + 1);
 
-  const brandName = product.brand || product.category.name || "ТОПХИТ";
+  const brandName = product.brand || product.category.name || "ТАБАКОТОП";
   const productDescription = product.description
-    || `${product.name}${product.brand ? ` от ${product.brand}` : ""} — купить по цене ${product.price} ₽ в интернет-магазине ТОПХИТ. ${product.category.name}${product.inStock > 0 ? ", в наличии" : ""}. Доставка по Москве и России.`;
+    || `${product.name}${product.brand ? ` от ${product.brand}` : ""} — купить по цене ${product.price} ₽ в интернет-магазине ТАБАКОТОП. ${product.category.name}${product.inStock > 0 ? ", в наличии" : ""}. Доставка по Москве и России.`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -102,20 +102,20 @@ export default async function ProductPage({ params }: PageProps) {
     color: product.color || undefined,
     weight: product.weight ? { "@type": "QuantitativeValue", value: product.weight, unitCode: "KGM" } : undefined,
     category: product.category.name,
-    url: `https://tophitt.ru/product/${product.slug}`,
+    url: `https://tabakotop.ru/product/${product.slug}`,
     keywords: product.tags || undefined,
     offers: {
       "@type": "Offer",
-      url: `https://tophitt.ru/product/${product.slug}`,
+      url: `https://tabakotop.ru/product/${product.slug}`,
       priceCurrency: "RUB",
       price: product.price,
       priceValidUntil: priceValidUntil.toISOString().split("T")[0],
       availability: product.inStock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
-      seller: { "@type": "Organization", name: "ТОПХИТ" },
+      seller: { "@type": "Organization", name: "ТАБАКОТОП" },
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
-        "@id": "https://tophitt.ru/returns#policy",
+        "@id": "https://tabakotop.ru/returns#policy",
         applicableCountry: "RU",
         returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
         merchantReturnDays: 14,
@@ -157,7 +157,7 @@ export default async function ProductPage({ params }: PageProps) {
         }))
       : [{
           "@type": "Review",
-          author: { "@type": "Organization", name: "ТОПХИТ" },
+          author: { "@type": "Organization", name: "ТАБАКОТОП" },
           datePublished: product.createdAt.toISOString().split("T")[0],
           reviewRating: { "@type": "Rating", ratingValue: 5, bestRating: 5, worstRating: 1 },
           reviewBody: `${product.name} — рекомендуем!`,
@@ -165,10 +165,10 @@ export default async function ProductPage({ params }: PageProps) {
   };
 
   const breadcrumbItems = [
-    { name: "Главная", url: "https://tophitt.ru/" },
-    { name: "Каталог", url: "https://tophitt.ru/catalog" },
-    ...(product.category.parent ? [{ name: product.category.parent.name, url: `https://tophitt.ru/catalog/${product.category.parent.slug}` }] : []),
-    { name: product.category.name, url: product.category.parent ? `https://tophitt.ru/catalog/${product.category.parent.slug}/${product.category.slug}` : `https://tophitt.ru/catalog/${product.category.slug}` },
+    { name: "Главная", url: "https://tabakotop.ru/" },
+    { name: "Каталог", url: "https://tabakotop.ru/catalog" },
+    ...(product.category.parent ? [{ name: product.category.parent.name, url: `https://tabakotop.ru/catalog/${product.category.parent.slug}` }] : []),
+    { name: product.category.name, url: product.category.parent ? `https://tabakotop.ru/catalog/${product.category.parent.slug}/${product.category.slug}` : `https://tabakotop.ru/catalog/${product.category.slug}` },
     { name: product.name },
   ];
 
@@ -256,11 +256,10 @@ export default async function ProductPage({ params }: PageProps) {
               {/* Actions */}
               <div className="space-y-2 mb-3">
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <AddToCartButton productId={product.id} inStock={product.inStock} />
-                  <CompareButton productId={product.id} productName={product.name} />
+                  <AddToCartButton productId={product.id} productName={product.name} price={product.price} inStock={product.inStock} />
                 </div>
                 {product.packSize && product.packSize > 1 && (
-                  <AddPackButton productId={product.id} inStock={product.inStock} packSize={product.packSize} price={product.price} />
+                  <AddPackButton productId={product.id} productName={product.name} inStock={product.inStock} packSize={product.packSize} price={product.price} />
                 )}
               </div>
 

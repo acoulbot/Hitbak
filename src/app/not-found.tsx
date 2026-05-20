@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Страница не найдена — ТОПХИТ",
+  title: "Страница не найдена — ТАБАКОТОП",
   robots: { index: false, follow: true },
 };
 

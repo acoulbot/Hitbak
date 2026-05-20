@@ -48,11 +48,11 @@ export default async function HomePage() {
   const websiteLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "ТОПХИТ",
-    url: "https://tophitt.ru",
+    name: "ТАБАКОТОП",
+    url: "https://tabakotop.ru",
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://tophitt.ru/catalog?search={search_term_string}",
+      target: "https://tabakotop.ru/catalog?search={search_term_string}",
       "query-input": "required name=search_term_string",
     },
   };
@@ -72,22 +72,30 @@ export default async function HomePage() {
           <HeroSlider slides={slides} />
         </section>
 
-        {/* H1 + УТП / Оффер */}
+        {/* H1 + Offer with smoke effects */}
         <section className="max-w-7xl mx-auto px-3 sm:px-4 pt-2 sm:pt-4 pb-4 sm:pb-6">
-          <div className="bg-gradient-to-br from-bg-white to-primary/[0.03] rounded-2xl border border-border p-5 sm:p-8 text-center">
-            <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-dark leading-tight mb-3 sm:mb-4">
-              Товары оптом и в розницу<br className="hidden sm:block" /> по ценам от производителя
-            </h1>
-            <p className="text-text-gray text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-5 sm:mb-6 leading-relaxed">
-              Продукты, бытовая химия, товары для дома — <strong className="text-text-dark">от 1 штуки</strong> или <strong className="text-text-dark">упаковками со скидкой&nbsp;10%</strong>. Доставка по Москве и МО, самовывоз со склада.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link href="/catalog" className="bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-xl transition-colors text-sm sm:text-base shadow-md hover:shadow-lg">
-                Перейти в каталог
-              </Link>
-              <Link href="/wholesale" className="border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-8 py-3 rounded-xl transition-all text-sm sm:text-base">
-                Оптовым клиентам
-              </Link>
+          <div className="relative bg-gradient-to-br from-bg-white to-primary/[0.05] rounded-2xl border border-border p-5 sm:p-8 text-center overflow-hidden tobacco-pattern">
+            {/* Smoke elements */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+              <div className="absolute bottom-0 left-1/4 w-20 h-20 rounded-full bg-primary/10 blur-xl animate-smoke-1" />
+              <div className="absolute bottom-0 right-1/3 w-16 h-16 rounded-full bg-secondary/10 blur-xl animate-smoke-2" />
+              <div className="absolute bottom-0 left-1/2 w-24 h-24 rounded-full bg-primary/5 blur-2xl animate-smoke-3" />
+            </div>
+            <div className="relative z-10">
+              <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-dark leading-tight mb-3 sm:mb-4">
+                Табачная продукция<br className="hidden sm:block" /> по лучшим ценам
+              </h1>
+              <p className="text-text-gray text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-5 sm:mb-6 leading-relaxed">
+                Табак для кальяна, одноразки, сигареты, махорка — <strong className="text-text-dark">широкий выбор</strong> от проверенных производителей. Доставка по России.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <Link href="/catalog" className="bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-xl transition-colors text-sm sm:text-base shadow-md hover:shadow-lg">
+                  Перейти в каталог
+                </Link>
+                <Link href="/wholesale" className="border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-8 py-3 rounded-xl transition-all text-sm sm:text-base">
+                  Оптовым клиентам
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -97,10 +105,10 @@ export default async function HomePage() {
           <section className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
               {[
-                { icon: "🚚", title: "Бесплатная доставка", desc: "При заказе от 5 000 ₽" },
-                { icon: "🛡️", title: "Гарантия качества", desc: "Только оригинальная продукция" },
-                { icon: "💬", title: "Поддержка 24/7", desc: "Ответим на любые вопросы" },
-                { icon: "↩️", title: "Возврат 14 дней", desc: "Без лишних вопросов" },
+                { icon: "\u{1F69A}", title: "Доставка по России", desc: "Отправка в день заказа" },
+                { icon: "\u{1F6E1}", title: "Только оригинал", desc: "Сертифицированная продукция" },
+                { icon: "\u{1F4AC}", title: "Консультация", desc: "Поможем с выбором" },
+                { icon: "\u{1F4E6}", title: "Оптовые цены", desc: "Скидки от объёма" },
               ].map((item) => (
                 <div key={item.title} className="bg-bg-white rounded-xl border border-border p-3 sm:p-4 flex items-start gap-2.5 sm:gap-3 hover:shadow-md transition-shadow">
                   <span className="text-xl sm:text-2xl flex-shrink-0">{item.icon}</span>
@@ -114,12 +122,21 @@ export default async function HomePage() {
           </section>
         </ScrollReveal>
 
+        {/* Age restriction notice */}
+        <section className="max-w-7xl mx-auto px-3 sm:px-4 py-2">
+          <div className="bg-primary/5 border border-primary/20 rounded-xl p-3 sm:p-4 text-center">
+            <p className="text-sm text-text-dark font-medium">
+              <span className="text-danger font-bold">18+</span> Продажа табачной продукции лицам младше 18 лет запрещена
+            </p>
+          </div>
+        </section>
+
         {/* Categories */}
         <ScrollReveal>
           <section className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
             <div className="flex items-center justify-between mb-4 sm:mb-6">
               <h2 className="font-heading text-lg sm:text-2xl font-bold text-text-dark">Категории товаров</h2>
-              <Link href="/catalog" className="text-primary hover:underline text-xs sm:text-sm">Все категории →</Link>
+              <Link href="/catalog" className="text-primary hover:underline text-xs sm:text-sm">Все категории &#8594;</Link>
             </div>
             <CategoryGrid categories={categories.map(c => ({ id: c.id, name: c.name, slug: c.slug, icon: c.icon, children: c.children.map(ch => ({ id: ch.id, name: ch.name, slug: ch.slug, icon: ch.icon })), _count: c._count }))} />
           </section>
@@ -132,10 +149,10 @@ export default async function HomePage() {
               <div className="bg-gradient-to-r from-danger/10 to-accent/10 rounded-xl p-4 sm:p-6 border border-danger/20">
                 <div className="flex items-center justify-between mb-4 sm:mb-6">
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <span className="text-xl sm:text-2xl">🔥</span>
+                    <span className="text-xl sm:text-2xl">{"\u{1F525}"}</span>
                     <h2 className="font-heading text-lg sm:text-2xl font-bold text-text-dark">Акции и скидки</h2>
                   </div>
-                  <Link href="/catalog?sort=price_asc" className="text-danger hover:underline text-xs sm:text-sm font-medium">Все акции →</Link>
+                  <Link href="/catalog?sort=price_asc" className="text-danger hover:underline text-xs sm:text-sm font-medium">Все акции &#8594;</Link>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
                   {saleProducts.map((product) => (
@@ -164,7 +181,7 @@ export default async function HomePage() {
           <section className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
             <div className="flex items-center justify-between mb-4 sm:mb-6">
               <h2 className="font-heading text-lg sm:text-2xl font-bold text-text-dark">Популярные товары</h2>
-              <Link href="/catalog" className="text-primary hover:underline text-xs sm:text-sm">Все товары →</Link>
+              <Link href="/catalog" className="text-primary hover:underline text-xs sm:text-sm">Все товары &#8594;</Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
               {featuredProducts.map((product) => (
@@ -193,10 +210,10 @@ export default async function HomePage() {
             <section className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
               <div className="flex items-center justify-between mb-4 sm:mb-6">
                 <div className="flex items-center gap-2 sm:gap-3">
-                  <span className="text-xl sm:text-2xl">✨</span>
+                  <span className="text-xl sm:text-2xl">{"\u2728"}</span>
                   <h2 className="font-heading text-lg sm:text-2xl font-bold text-text-dark">Новинки</h2>
                 </div>
-                <Link href="/catalog?sort=new" className="text-primary hover:underline text-xs sm:text-sm">Все новинки →</Link>
+                <Link href="/catalog?sort=new" className="text-primary hover:underline text-xs sm:text-sm">Все новинки &#8594;</Link>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
                 {newProducts.map((product) => (

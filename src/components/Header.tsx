@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Ripple from "./Ripple";
@@ -24,43 +23,20 @@ export default function Header() {
   const prevCartCount = useRef(0);
   const [suggestions, setSuggestions] = useState<SearchResult[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [userLabel, setUserLabel] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const router = useRouter();
 
   useEffect(() => {
-    const fetchCart = async () => {
-      const token = localStorage.getItem("userToken");
-      if (!token) return;
-      try {
-        const res = await fetch("/api/user/cart", { headers: { Authorization: `Bearer ${token}` } });
-        if (res.ok) {
-          const items = await res.json();
-          setCartCount(items.reduce((sum: number, i: { quantity: number }) => sum + i.quantity, 0));
-        }
-      } catch {}
+    const fetchCart = () => {
+      const cart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
+      const count = cart.reduce((sum: number, i: { quantity: number }) => sum + i.quantity, 0);
+      setCartCount(count);
     };
     fetchCart();
-    const interval = setInterval(fetchCart, 10000);
-
     const handleCartUpdate = () => fetchCart();
     window.addEventListener("cart-updated", handleCartUpdate);
-
-    return () => { clearInterval(interval); window.removeEventListener("cart-updated", handleCartUpdate); };
-  }, []);
-
-  useEffect(() => {
-    const adminToken = localStorage.getItem("admin_token");
-    const userToken = localStorage.getItem("userToken");
-    if (adminToken) {
-      setUserLabel("Админ");
-    } else if (userToken) {
-      fetch("/api/user/profile", { headers: { Authorization: `Bearer ${userToken}` } })
-        .then((r) => r.ok ? r.json() : null)
-        .then((data) => { if (data?.email) setUserLabel(data.email); })
-        .catch(() => {});
-    }
+    return () => { window.removeEventListener("cart-updated", handleCartUpdate); };
   }, []);
 
   useEffect(() => {
@@ -118,25 +94,17 @@ export default function Header() {
     setMenuOpen(false);
   };
 
-  const getImageSrc = (image: string) => {
-    if (!image) return "";
-    if (image.startsWith("http")) return image;
-    if (image.startsWith("/uploads/")) return `/api${image}`;
-    if (image.startsWith("/")) return `/api/static${image}`;
-    return image;
-  };
-
   return (
     <header className="bg-bg-white shadow-sm">
       {/* Top bar */}
       <div className="bg-primary text-white">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between text-[11px] sm:text-sm">
           <div className="flex items-center gap-2 sm:gap-4">
-            <span>ПН-ПТ 09:00–18:00</span>
-            <span className="hidden sm:inline">СБ-ВС: Выходной</span>
+            <span>ПН-СБ 10:00–20:00</span>
+            <span className="hidden sm:inline">ВС: Выходной</span>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
-            <span>Москва и МО</span>
+            <a href="tel:+7XXXXXXXXXX" className="hover:text-white/80 transition-colors">+7 (XXX) XXX-XX-XX</a>
           </div>
         </div>
       </div>
@@ -147,10 +115,12 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <div className="flex items-center gap-2 sm:gap-3">
-              <Image src="/logo.png" alt="ТОПХИТ" width={56} height={56} className="w-10 h-10 sm:w-14 sm:h-14 drop-shadow-md" />
+              <div className="w-10 h-10 sm:w-14 sm:h-14 bg-primary rounded-xl flex items-center justify-center text-white font-extrabold text-lg sm:text-xl shadow-md">
+                TT
+              </div>
               <div>
-                <h1 className="text-xl sm:text-2xl font-extrabold text-primary leading-tight font-heading tracking-tight">ТОПХИТ</h1>
-                <p className="text-[10px] sm:text-xs text-text-gray leading-tight tracking-wide">интернет-магазин</p>
+                <h1 className="text-xl sm:text-2xl font-extrabold text-primary leading-tight font-heading tracking-tight">ТАБАКОТОП</h1>
+                <p className="text-[10px] sm:text-xs text-text-gray leading-tight tracking-wide">табачная продукция</p>
               </div>
             </div>
           </Link>
@@ -164,7 +134,7 @@ export default function Header() {
                   value={searchQuery}
                   onChange={(e) => handleSearchInput(e.target.value)}
                   onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
-                  placeholder="Поиск товаров..."
+                  placeholder="Поиск табачной продукции..."
                   className="w-full border border-border rounded-lg px-4 py-2.5 pr-10 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                 />
                 <button type="submit" aria-label="Поиск" className="absolute right-3 top-1/2 -translate-y-1/2 text-text-gray hover:text-primary transition-colors">
@@ -183,18 +153,11 @@ export default function Header() {
                       onClick={() => goToProduct(item.slug)}
                       className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-bg-light transition-colors text-left"
                     >
-                      <div className="w-10 h-10 bg-bg-light rounded-lg flex-shrink-0 overflow-hidden relative">
-                        {item.image ? (
-                          <Image src={getImageSrc(item.image)} alt="" fill className="object-contain p-1" />
-                        ) : (
-                          <span className="flex items-center justify-center h-full text-text-light text-xs">📦</span>
-                        )}
-                      </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-text-dark truncate">{item.name}</p>
                         <p className="text-xs text-text-gray">{item.category.name}</p>
                       </div>
-                      <span className="text-sm font-bold text-text-dark flex-shrink-0">{item.price.toLocaleString("ru-RU")} ₽</span>
+                      <span className="text-sm font-bold text-text-dark flex-shrink-0">{item.price.toLocaleString("ru-RU")} &#8381;</span>
                     </button>
                   ))}
                   <button
@@ -210,20 +173,6 @@ export default function Header() {
 
           {/* Action icons */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link href="/wishlist" className="hidden sm:flex flex-col items-center text-text-gray hover:text-danger transition-colors relative overflow-hidden rounded-lg px-2 py-1">
-              <Ripple />
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-              </svg>
-              <span className="text-[10px] sm:text-xs mt-0.5">Избранное</span>
-            </Link>
-            <Link href="/compare" className="hidden sm:flex flex-col items-center text-text-gray hover:text-primary transition-colors relative overflow-hidden rounded-lg px-2 py-1">
-              <Ripple />
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-              <span className="text-[10px] sm:text-xs mt-0.5">Сравнение</span>
-            </Link>
             <Link href="/cart" id="cart-icon" className="flex flex-col items-center text-text-gray hover:text-primary transition-colors relative">
               <div className={`relative ${cartSwing ? "animate-cart-swing" : ""}`}>
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -239,13 +188,6 @@ export default function Header() {
                 )}
               </div>
               <span className="text-[10px] sm:text-xs mt-0.5">Корзина</span>
-            </Link>
-            <Link href="/account" className="flex flex-col items-center text-text-gray hover:text-primary transition-colors relative overflow-hidden rounded-lg px-2 py-1">
-              <Ripple />
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-              <span className="text-[10px] sm:text-xs mt-0.5 max-w-[80px] truncate">{userLabel || "Вход"}</span>
             </Link>
 
             {/* Mobile menu toggle */}
@@ -273,7 +215,7 @@ export default function Header() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => handleSearchInput(e.target.value)}
-                placeholder="Поиск товаров..."
+                placeholder="Поиск табачной продукции..."
                 className="w-full border border-border rounded-lg px-4 py-2.5 pr-10 focus:outline-none focus:border-primary"
               />
               <button type="submit" aria-label="Поиск" className="absolute right-3 top-1/2 -translate-y-1/2 text-text-gray hover:text-primary">
@@ -295,7 +237,7 @@ export default function Header() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-text-dark truncate">{item.name}</p>
                     </div>
-                    <span className="text-sm font-bold text-text-dark flex-shrink-0">{item.price.toLocaleString("ru-RU")} ₽</span>
+                    <span className="text-sm font-bold text-text-dark flex-shrink-0">{item.price.toLocaleString("ru-RU")} &#8381;</span>
                   </button>
                 ))}
               </div>
@@ -303,16 +245,12 @@ export default function Header() {
 
             <nav className="mt-3 flex flex-col">
               <Link href="/catalog" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg font-medium transition-colors" onClick={() => setMenuOpen(false)}>Каталог</Link>
-              <Link href="/wholesale" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Оптовые продажи</Link>
+              <Link href="/wholesale" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Оптовым клиентам</Link>
               <Link href="/news" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Новости</Link>
-              <Link href="/about#delivery" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Доставка</Link>
               <Link href="/about" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>О компании</Link>
               <Link href="/about#contacts" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Контакты</Link>
               <div className="border-t border-border my-2" />
-              <Link href="/wishlist" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Избранное</Link>
-              <Link href="/compare" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Сравнение</Link>
               <Link href="/cart" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Корзина</Link>
-              <Link href="/account" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>{userLabel || "Вход / Кабинет"}</Link>
               <div className="border-t border-border my-2" />
             </nav>
           </div>
@@ -324,9 +262,8 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4">
           <ul className="flex items-center gap-4 lg:gap-6 text-sm py-3">
             <li><Link href="/catalog" className="text-text-dark hover:text-primary font-medium transition-colors">Каталог</Link></li>
-            <li><Link href="/wholesale" className="text-text-gray hover:text-primary transition-colors">Оптовые продажи</Link></li>
+            <li><Link href="/wholesale" className="text-text-gray hover:text-primary transition-colors">Оптовым клиентам</Link></li>
             <li><Link href="/news" className="text-text-gray hover:text-primary transition-colors">Новости</Link></li>
-            <li><Link href="/about#delivery" className="text-text-gray hover:text-primary transition-colors">Доставка</Link></li>
             <li><Link href="/about" className="text-text-gray hover:text-primary transition-colors">О компании</Link></li>
             <li><Link href="/about#contacts" className="text-text-gray hover:text-primary transition-colors">Контакты</Link></li>
           </ul>

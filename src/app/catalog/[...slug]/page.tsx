@@ -37,13 +37,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const category = await resolveCategory(slug);
   if (!category) return {};
   const canonicalPath = getCategoryPath(category);
-  const title = category.metaTitle || `${category.name} — купить в ТОПХИТ`;
-  const description = category.metaDescription || `Купить ${category.name} в магазине ТОПХИТ. Широкий ассортимент, выгодные цены, доставка по Москве и МО.`;
+  const title = category.metaTitle || `${category.name} — купить в ТАБАКОТОП`;
+  const description = category.metaDescription || `Купить ${category.name} в магазине ТАБАКОТОП. Широкий ассортимент, выгодные цены, доставка по Москве и МО.`;
   return {
     title,
     description,
-    openGraph: { title, description, locale: "ru_RU", type: "website", url: `https://tophitt.ru${canonicalPath}` },
-    alternates: { canonical: `https://tophitt.ru${canonicalPath}` },
+    openGraph: { title, description, locale: "ru_RU", type: "website", url: `https://tabakotop.ru${canonicalPath}` },
+    alternates: { canonical: `https://tabakotop.ru${canonicalPath}` },
   };
 }
 
@@ -118,22 +118,22 @@ async function CategoryContent({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: category.name,
-    description: category.metaDescription || `Купить ${category.name} в магазине ТОПХИТ`,
-    url: `https://tophitt.ru${categoryPath}`,
+    description: category.metaDescription || `Купить ${category.name} в магазине ТАБАКОТОП`,
+    url: `https://tabakotop.ru${categoryPath}`,
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: totalCount,
       itemListElement: products.map((p, i) => ({
         "@type": "ListItem",
         position: skip + i + 1,
-        url: `https://tophitt.ru/product/${p.slug}`,
+        url: `https://tabakotop.ru/product/${p.slug}`,
         item: {
           "@type": "Product",
           name: p.name,
-          description: p.description || `${p.name}${p.brand ? ` от ${p.brand}` : ""} — купить в ТОПХИТ. ${category.name}.`,
-          url: `https://tophitt.ru/product/${p.slug}`,
+          description: p.description || `${p.name}${p.brand ? ` от ${p.brand}` : ""} — купить в ТАБАКОТОП. ${category.name}.`,
+          url: `https://tabakotop.ru/product/${p.slug}`,
           image: p.image || undefined,
-          brand: { "@type": "Brand", name: p.brand || category.name || "ТОПХИТ" },
+          brand: { "@type": "Brand", name: p.brand || category.name || "ТАБАКОТОП" },
           offers: {
             "@type": "Offer",
             priceCurrency: "RUB",
@@ -142,7 +142,7 @@ async function CategoryContent({
             itemCondition: "https://schema.org/NewCondition",
             hasMerchantReturnPolicy: {
               "@type": "MerchantReturnPolicy",
-              "@id": "https://tophitt.ru/returns#policy",
+              "@id": "https://tabakotop.ru/returns#policy",
               applicableCountry: "RU",
               returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
               merchantReturnDays: 14,
