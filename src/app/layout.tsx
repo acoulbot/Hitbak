@@ -18,24 +18,24 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tophitt.ru"),
+  metadataBase: new URL("https://tabakotop.ru"),
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || "",
   },
-  title: "ТОПХИТ — Товары оптом и в розницу по ценам от производителя",
-  description: "Интернет-магазин ТОПХИТ — продукты, бытовая химия, товары для дома оптом и в розницу. Скидка 10% при покупке упаковкой. Доставка по Москве и МО, самовывоз со склада.",
-  keywords: "интернет-магазин, ТОПХИТ, товары оптом, розница, продукты, бытовая химия, доставка Москва, скидки",
+  title: "ТАБАКОТОП — Табачная продукция оптом и в розницу",
+  description: "Интернет-магазин ТАБАКОТОП — табак для кальяна, одноразки, сигареты, махорка. Широкий ассортимент табачной продукции по лучшим ценам. Доставка по Москве и всей России.",
+  keywords: "интернет-магазин, ТАБАКОТОП, табак, кальян, одноразки, сигареты, махорка, табачная продукция, доставка",
   openGraph: {
-    title: "ТОПХИТ — Товары оптом и в розницу по ценам от производителя",
-    description: "Продукты, бытовая химия, товары для дома — от 1 штуки или упаковками со скидкой 10%. Доставка по Москве и МО.",
+    title: "ТАБАКОТОП — Табачная продукция оптом и в розницу",
+    description: "Табак для кальяна, одноразки, сигареты, махорка — широкий выбор табачной продукции по лучшим ценам. Доставка по России.",
     locale: "ru_RU",
     type: "website",
-    siteName: "ТОПХИТ",
-    url: "https://tophitt.ru",
+    siteName: "ТАБАКОТОП",
+    url: "https://tabakotop.ru",
   },
   alternates: {
-    canonical: "https://tophitt.ru",
+    canonical: "https://tabakotop.ru",
   },
   robots: {
     index: true,
@@ -60,36 +60,42 @@ export default function RootLayout({
     <html lang="ru" className={`h-full antialiased ${inter.variable} ${manrope.variable}`}>
       <head>
         {/* Google Analytics */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GTTS4HE5R3" />
-        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GTTS4HE5R3')` }} />
-        {/* Yandex.Metrika */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109025489','ym');ym(109025489,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accurateTrackBounce:true,trackLinks:true})` }} />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-WTGK2W1KHD" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WTGK2W1KHD');`,
+          }}
+        />
+        {/* Яндекс.Метрика */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(109326305,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});`,
+          }}
+        />
+        <noscript>
+          <div>
+            <img src="https://mc.yandex.ru/watch/109326305" style={{position:'absolute',left:'-9999px'}} alt="" />
+          </div>
+        </noscript>
       </head>
       <body className="min-h-full flex flex-col overflow-x-hidden">
-        <noscript>
-          <div><img src="https://mc.yandex.ru/watch/109025489" style={{ position: "absolute", left: "-9999px" }} alt="" /></div>
-        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "ТОПХИТ",
-              url: "https://tophitt.ru",
-              logo: "https://tophitt.ru/logo.png",
+              name: "ТАБАКОТОП",
+              url: "https://tabakotop.ru",
+              logo: "https://tabakotop.ru/logo.png",
               contactPoint: {
                 "@type": "ContactPoint",
-                telephone: "+7-936-256-89-50",
+                telephone: "+7-XXX-XXX-XX-XX",
                 contactType: "customer service",
                 areaServed: "RU",
                 availableLanguage: "Russian",
               },
-              sameAs: [
-                "https://t.me/tophit_store",
-                "https://vk.com/tophit_market",
-                "https://www.ozon.ru/seller/tophit/",
-              ],
+              sameAs: [],
             }),
           }}
         />
@@ -98,31 +104,24 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              name: "ТОПХИТ",
-              image: "https://tophitt.ru/logo.png",
-              url: "https://tophitt.ru",
-              telephone: "+7-936-256-89-50",
-              email: "zakaz@tophitt.ru",
+              "@type": "Store",
+              name: "ТАБАКОТОП",
+              image: "https://tabakotop.ru/logo.png",
+              url: "https://tabakotop.ru",
+              telephone: "+7-XXX-XXX-XX-XX",
+              email: "info@tabakotop.ru",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "ул. Складочная, д. 1, стр. 18",
                 addressLocality: "Москва",
-                postalCode: "127018",
                 addressCountry: "RU",
-              },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: 55.8025,
-                longitude: 37.5937,
               },
               openingHoursSpecification: {
                 "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                opens: "09:00",
-                closes: "18:00",
+                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                opens: "10:00",
+                closes: "20:00",
               },
-              priceRange: "₽₽",
+              priceRange: "$$",
             }),
           }}
         />

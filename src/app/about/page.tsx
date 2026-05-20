@@ -9,18 +9,18 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "О компании ТОПХИТ — оптовая и розничная торговля, доставка, контакты",
-  description: "ТОПХИТ — торговая компания, продажа товаров оптом и в розницу по лучшим ценам. Условия сотрудничества, график работы, доставка и самовывоз в Москве.",
+  title: "О компании ТАБАКОТОП — табачная продукция оптом и в розницу",
+  description: "ТАБАКОТОП — магазин табачной продукции. Табак для кальяна, одноразки, сигареты, махорка. Доставка по России.",
   openGraph: {
-    title: "О компании ТОПХИТ — опт и розница",
-    description: "ТОПХИТ — продажа товаров оптом и в розницу. Выгодные цены, доставка по Москве и МО, самовывоз.",
+    title: "О компании ТАБАКОТОП — табачная продукция",
+    description: "ТАБАКОТОП — табачная продукция оптом и в розницу. Широкий ассортимент, доставка по России.",
     locale: "ru_RU",
     type: "website",
-    url: "https://tophitt.ru/about",
-    images: [{ url: "https://tophitt.ru/opengraph-image", width: 1200, height: 630 }],
+    url: "https://tabakotop.ru/about",
+    images: [{ url: "https://tabakotop.ru/opengraph-image", width: 1200, height: 630 }],
   },
   alternates: {
-    canonical: "https://tophitt.ru/about",
+    canonical: "https://tabakotop.ru/about",
   },
 };
 
@@ -40,10 +40,10 @@ export default async function AboutPage() {
           {/* Hero */}
           <div className="bg-bg-white rounded-xl border border-border p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
             <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-              <Image src="/logo.png" alt="ТОПХИТ" width={64} height={64} className="w-12 h-12 sm:w-16 sm:h-16" />
+              <Image src="/logo.png" alt="ТАБАКОТОП" width={64} height={64} className="w-12 h-12 sm:w-16 sm:h-16" />
               <div>
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-text-dark">ТОПХИТ — торговая компания</h1>
-                <p className="text-text-gray">Товары оптом и в розницу по ценам от производителя</p>
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-text-dark">ТАБАКОТОП — табачная продукция</h1>
+                <p className="text-text-gray">Табак для кальяна, одноразки, сигареты, махорка</p>
               </div>
             </div>
 
@@ -52,10 +52,10 @@ export default async function AboutPage() {
             ) : (
               <div className="text-text-gray leading-relaxed space-y-4">
                 <p className="text-lg text-text-dark">
-                  ТОПХИТ — современная торговая компания, которая быстро развивается и формирует универсальную площадку для покупок. Мы объединяем востребованные товары из разных категорий, чтобы вы могли закрывать повседневные задачи — от личных покупок до обеспечения бизнеса — в одном месте, без лишних поисков и переплат.
+                  ТАБАКОТОП — специализированный магазин табачной продукции. Мы предлагаем широкий ассортимент табака для кальяна, одноразок, сигарет, махорки и аксессуаров для курения от ведущих производителей по лучшим ценам.
                 </p>
                 <p>
-                  Наша цель — создать удобную, прозрачную и выгодную экосистему для покупок. Мы работаем с актуальным ассортиментом, гибко реагируем на спрос и выстраиваем процессы так, чтобы клиент получал не просто товар, а понятный и надёжный сервис. В основе нашей работы — честные цены, оперативность и внимание к деталям. Мы постоянно расширяем ассортимент и выстраиваем партнёрские отношения, предлагая индивидуальные условия сотрудничества.
+                  Мы работаем напрямую с производителями и официальными дистрибьюторами, что гарантирует подлинность продукции и конкурентные цены. Доставка по всей России — быстро и надёжно.
                 </p>
               </div>
             )}
@@ -68,7 +68,7 @@ export default async function AboutPage() {
                 <span className="text-2xl">&#127919;</span>
               </div>
               <h3 className="font-bold text-text-dark mb-2">Наша цель</h3>
-              <p className="text-sm text-text-gray">Создать удобную, прозрачную и выгодную экосистему для покупок с актуальным ассортиментом по честным ценам.</p>
+              <p className="text-sm text-text-gray">Предложить широкий выбор качественной табачной продукции по доступным ценам с удобной доставкой по всей России.</p>
             </div>
             <div className="bg-bg-white rounded-xl border border-border p-6">
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
@@ -82,7 +82,7 @@ export default async function AboutPage() {
                 <span className="text-2xl">&#11088;</span>
               </div>
               <h3 className="font-bold text-text-dark mb-2">Наша особенность</h3>
-              <p className="text-sm text-text-gray">Регулярное расширение ассортимента и индивидуальные условия сотрудничества для каждого партнёра.</p>
+              <p className="text-sm text-text-gray">Работа только с проверенными брендами и сертифицированной продукцией. Индивидуальные условия для оптовых клиентов.</p>
             </div>
           </div>
 
@@ -94,10 +94,10 @@ export default async function AboutPage() {
             ) : (
               <div className="text-text-gray leading-relaxed space-y-4">
                 <p>
-                  Мы уже предлагаем товары в популярных категориях — от продуктов питания и товаров для дома до одежды, техники и аксессуаров. В будущем ассортимент будет только расти, охватывая всё больше направлений — как для розничных покупателей, так и для оптовых клиентов.
+                  В нашем каталоге вы найдёте табак для кальяна от ведущих производителей, одноразовые электронные сигареты, классические сигареты, махорку и все необходимые аксессуары для курения.
                 </p>
                 <p>
-                  Продажи ведутся через онлайн-платформу с удобной системой доставок/самовывозов и возможностью оптового сотрудничества.
+                  Мы предлагаем как розничные, так и оптовые продажи с доставкой по всей России.
                 </p>
               </div>
             )}
@@ -237,7 +237,7 @@ export default async function AboutPage() {
                       <p className="text-sm text-primary font-bold">+7 (936) 256-89-50</p>
                     </div>
                   </a>
-                  <a href="mailto:zakaz@tophitt.ru"
+                  <a href="mailto:zakaz@tabakotop.ru"
                     className="flex items-start gap-3 bg-bg-white rounded-xl border border-border p-4 hover:border-primary/30 hover:shadow-md transition-all">
                     <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
                       <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -246,10 +246,10 @@ export default async function AboutPage() {
                     </div>
                     <div>
                       <p className="text-xs text-text-gray mb-0.5">Розничные заказы</p>
-                      <p className="text-sm text-primary font-medium">zakaz@tophitt.ru</p>
+                      <p className="text-sm text-primary font-medium">zakaz@tabakotop.ru</p>
                     </div>
                   </a>
-                  <a href="mailto:opt@tophitt.ru"
+                  <a href="mailto:opt@tabakotop.ru"
                     className="flex items-start gap-3 bg-bg-white rounded-xl border border-border p-4 hover:border-primary/30 hover:shadow-md transition-all">
                     <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
                       <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -258,10 +258,10 @@ export default async function AboutPage() {
                     </div>
                     <div>
                       <p className="text-xs text-text-gray mb-0.5">Оптовые заказы</p>
-                      <p className="text-sm text-primary font-medium">opt@tophitt.ru</p>
+                      <p className="text-sm text-primary font-medium">opt@tabakotop.ru</p>
                     </div>
                   </a>
-                  <a href="mailto:info@tophitt.ru"
+                  <a href="mailto:info@tabakotop.ru"
                     className="flex items-start gap-3 bg-bg-white rounded-xl border border-border p-4 hover:border-primary/30 hover:shadow-md transition-all sm:col-span-2">
                     <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
                       <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -270,7 +270,7 @@ export default async function AboutPage() {
                     </div>
                     <div>
                       <p className="text-xs text-text-gray mb-0.5">Для поставщиков</p>
-                      <p className="text-sm text-primary font-medium">info@tophitt.ru</p>
+                      <p className="text-sm text-primary font-medium">info@tabakotop.ru</p>
                     </div>
                   </a>
                 </div>
@@ -291,10 +291,10 @@ export default async function AboutPage() {
               mainEntity: [
                 {
                   "@type": "Question",
-                  name: "Какие товары продаёт ТОПХИТ?",
+                  name: "Какие товары продаёт ТАБАКОТОП?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "ТОПХИТ предлагает широкий ассортимент товаров: продукты питания, бытовая химия, товары для дома, электроника, одежда и аксессуары. Ассортимент постоянно расширяется.",
+                    text: "ТАБАКОТОП предлагает широкий ассортимент товаров: продукты питания, бытовая химия, товары для дома, электроника, одежда и аксессуары. Ассортимент постоянно расширяется.",
                   },
                 },
                 {
@@ -302,7 +302,7 @@ export default async function AboutPage() {
                   name: "Есть ли оптовые продажи?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Да, ТОПХИТ работает как с розничными, так и с оптовыми клиентами. Оптовые заказы предполагают скидки от 5% до 20% в зависимости от объёма. Заявки принимаются на opt@tophitt.ru.",
+                    text: "Да, ТАБАКОТОП работает как с розничными, так и с оптовыми клиентами. Оптовые заказы предполагают скидки от 5% до 20% в зависимости от объёма. Заявки принимаются на opt@tabakotop.ru.",
                   },
                 },
                 {

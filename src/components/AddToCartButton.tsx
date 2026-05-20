@@ -22,20 +22,25 @@ function flyToCart(buttonEl: HTMLElement) {
   setTimeout(() => ghost.remove(), 700);
 }
 
-export default function AddToCartButton({ productId, inStock }: { productId: string; inStock: number }) {
+function addToGuestCart(productId: string, name: string, price: number, quantity: number) {
+  const cart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
+  const idx = cart.findIndex((i: { productId: string }) => i.productId === productId);
+  if (idx >= 0) {
+    cart[idx].quantity += quantity;
+  } else {
+    cart.push({ productId, name, price, quantity });
+  }
+  localStorage.setItem("guest_cart", JSON.stringify(cart));
+  window.dispatchEvent(new Event("cart-updated"));
+}
+
+export default function AddToCartButton({ productId, productName, price, inStock }: { productId: string; productName?: string; price?: number; inStock: number }) {
   const [added, setAdded] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  const addToCart = async () => {
-    const token = localStorage.getItem("userToken");
-    if (!token) { window.location.href = "/account"; return; }
-    await fetch("/api/user/cart", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ productId, quantity: 1 }),
-    });
+  const addToCart = () => {
+    addToGuestCart(productId, productName || "", price || 0, 1);
     if (btnRef.current) flyToCart(btnRef.current);
-    window.dispatchEvent(new Event("cart-updated"));
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
@@ -50,20 +55,13 @@ export default function AddToCartButton({ productId, inStock }: { productId: str
   );
 }
 
-export function AddPackButton({ productId, inStock, packSize, price }: { productId: string; inStock: number; packSize: number; price: number }) {
+export function AddPackButton({ productId, productName, inStock, packSize, price }: { productId: string; productName?: string; inStock: number; packSize: number; price: number }) {
   const [addedPack, setAddedPack] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  const addPack = async () => {
-    const token = localStorage.getItem("userToken");
-    if (!token) { window.location.href = "/account"; return; }
-    await fetch("/api/user/cart", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ productId, quantity: packSize, isPack: true }),
-    });
+  const addPack = () => {
+    addToGuestCart(productId, productName || "", price, packSize);
     if (btnRef.current) flyToCart(btnRef.current);
-    window.dispatchEvent(new Event("cart-updated"));
     setAddedPack(true);
     setTimeout(() => setAddedPack(false), 2000);
   };

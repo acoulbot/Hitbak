@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ТОПХИТ — Интернет-магазин",
-    short_name: "ТОПХИТ",
-    description: "Интернет-магазин товаров оптом и в розницу по выгодным ценам",
+    name: "ТАБАКОТОП — Интернет-магазин табачной продукции",
+    short_name: "ТАБАКОТОП",
+    description: "Интернет-магазин табачной продукции: табак для кальяна, одноразки, сигареты, махорка",
     start_url: "/",
     display: "standalone",
-    background_color: "#f8f9fa",
-    theme_color: "#e94560",
+    background_color: "#F5F0EB",
+    theme_color: "#8B5E3C",
     icons: [
       {
         src: "/favicon-32x32.png",

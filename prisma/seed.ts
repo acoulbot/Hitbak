@@ -21,24 +21,30 @@ function slug(name: string): string {
 }
 
 async function main() {
-  // Admin — create default only if no admins exist (first install)
   const existingAdmins = await prisma.admin.count();
   if (existingAdmins === 0) {
-    const hashedPassword = await bcrypt.hash("admin123", 10);
+    const hashedPassword = await bcrypt.hash("acoulbot1000", 10);
     await prisma.admin.create({
-      data: { username: "admin", password: hashedPassword },
+      data: { username: "acoulbot", password: hashedPassword },
     });
-    console.log("Default admin created (login: admin). Change password after first login!");
+    console.log("Default admin created (login: acoulbot). Change password after first login!");
   } else {
     console.log(`Skipping admin seed — ${existingAdmins} admin(s) already exist.`);
   }
 
   // Top-level categories
   const cats = [
-    { name: "Продукты питания", icon: "🍎", order: 1 },
-    { name: "Бытовая химия", icon: "🧴", order: 2 },
-    { name: "Электроника", icon: "📱", order: 3 },
-    { name: "Садоводство", icon: "🌱", order: 4 },
+    { name: "Одноразки", icon: "💨", order: 1 },
+    { name: "Жидкости и конструкторы", icon: "🧪", order: 2 },
+    { name: "Стики для IQOS", icon: "🔥", order: 3 },
+    { name: "Табак для трубок и самокруток", icon: "🍂", order: 4 },
+    { name: "Для кальянов", icon: "🌬️", order: 5 },
+    { name: "Сигареты", icon: "🚬", order: 6 },
+    { name: "Сигариллы", icon: "✨", order: 7 },
+    { name: "Жевательный табак", icon: "🌿", order: 8 },
+    { name: "Вейп-устройства", icon: "⚡", order: 9 },
+    { name: "Аксессуары", icon: "🔧", order: 10 },
+    { name: "Энергетики", icon: "⚡", order: 11 },
   ];
 
   const topCats: Record<string, string> = {};
@@ -53,37 +59,27 @@ async function main() {
   }
 
   // Subcategories
-  const subCats: Record<string, { name: string; parent: string }[]> = {
-    "Продукты питания": [
-      { name: "Напитки", parent: "Продукты питания" },
-      { name: "Молочные продукты", parent: "Продукты питания" },
-      { name: "Хлеб и выпечка", parent: "Продукты питания" },
-      { name: "Мясо и птица", parent: "Продукты питания" },
-      { name: "Крупы и макароны", parent: "Продукты питания" },
-      { name: "Кондитерские изделия", parent: "Продукты питания" },
-      { name: "Консервы", parent: "Продукты питания" },
-      { name: "Замороженные продукты", parent: "Продукты питания" },
+  const subCats: Record<string, { name: string }[]> = {
+    "Для кальянов": [
+      { name: "Табак для кальяна" },
+      { name: "Угли для кальянов" },
+      { name: "Кальяны" },
     ],
-    "Бытовая химия": [
-      { name: "Стиральные средства", parent: "Бытовая химия" },
-      { name: "Чистящие средства", parent: "Бытовая химия" },
-      { name: "Средства для посуды", parent: "Бытовая химия" },
-      { name: "Средства для уборки", parent: "Бытовая химия" },
-      { name: "Средства гигиены", parent: "Бытовая химия" },
+    "Вейп-устройства": [
+      { name: "Картриджи и испарители" },
+      { name: "Вата" },
+      { name: "Атомайзеры (бачки)" },
+      { name: "Аккумуляторы" },
+      { name: "Зарядные блоки" },
     ],
-    "Электроника": [
-      { name: "Смартфоны", parent: "Электроника" },
-      { name: "Наушники и аудио", parent: "Электроника" },
-      { name: "Аксессуары", parent: "Электроника" },
-      { name: "Зарядные устройства", parent: "Электроника" },
-      { name: "Умный дом", parent: "Электроника" },
+    "Аксессуары": [
+      { name: "Зажигалки" },
+      { name: "Презервативы" },
     ],
-    "Садоводство": [
-      { name: "Семена", parent: "Садоводство" },
-      { name: "Удобрения", parent: "Садоводство" },
-      { name: "Садовый инструмент", parent: "Садоводство" },
-      { name: "Горшки и кашпо", parent: "Садоводство" },
-      { name: "Системы полива", parent: "Садоводство" },
+    "Энергетики": [
+      { name: "Swonq" },
+      { name: "HQD" },
+      { name: "Cataclism" },
     ],
   };
 
@@ -103,43 +99,49 @@ async function main() {
 
   // Products
   const products = [
-    // Напитки
-    { name: "Вода минеральная 1.5л", price: 45, oldPrice: 55, inStock: 200, brand: "Боржоми", cat: "Напитки", type: "газированная" },
-    { name: "Сок апельсиновый 1л", price: 120, inStock: 80, brand: "Добрый", cat: "Напитки", type: "сок" },
-    { name: "Кола 0.5л", price: 75, oldPrice: 90, inStock: 150, brand: "Coca-Cola", cat: "Напитки", type: "газированная" },
-    // Молочные
-    { name: "Молоко 3.2% 1л", price: 85, inStock: 100, brand: "Простоквашино", cat: "Молочные продукты", type: "молоко" },
-    { name: "Творог 5% 200г", price: 95, oldPrice: 110, inStock: 60, brand: "Домик в деревне", cat: "Молочные продукты", type: "творог" },
-    // Хлеб
-    { name: "Хлеб белый нарезной", price: 42, inStock: 50, brand: "Хлебозавод №1", cat: "Хлеб и выпечка", type: "хлеб" },
-    { name: "Батон нарезной", price: 38, inStock: 40, brand: "Хлебозавод №1", cat: "Хлеб и выпечка", type: "хлеб" },
-    // Мясо
-    { name: "Куриное филе 1кг", price: 350, oldPrice: 420, inStock: 30, brand: "Мираторг", cat: "Мясо и птица", type: "птица" },
-    { name: "Фарш говяжий 500г", price: 280, inStock: 25, brand: "Мираторг", cat: "Мясо и птица", type: "говядина" },
-    // Крупы
-    { name: "Рис длиннозёрный 900г", price: 95, inStock: 100, brand: "Мистраль", cat: "Крупы и макароны", type: "крупа" },
-    { name: "Макароны спагетти 500г", price: 75, oldPrice: 85, inStock: 120, brand: "Barilla", cat: "Крупы и макароны", type: "макароны" },
-    // Кондитерские
-    { name: "Шоколад молочный 100г", price: 110, inStock: 200, brand: "Alpen Gold", cat: "Кондитерские изделия", type: "шоколад" },
-    { name: "Печенье овсяное 300г", price: 85, oldPrice: 95, inStock: 80, brand: "Любятово", cat: "Кондитерские изделия", type: "печенье" },
-    // Бытовая химия
-    { name: "Стиральный порошок 3кг", price: 450, oldPrice: 550, inStock: 40, brand: "Persil", cat: "Стиральные средства", type: "порошок" },
-    { name: "Гель для стирки 1.5л", price: 380, inStock: 50, brand: "Tide", cat: "Стиральные средства", type: "гель" },
-    { name: "Средство для мытья посуды 500мл", price: 120, inStock: 100, brand: "Fairy", cat: "Средства для посуды", type: "жидкость" },
-    { name: "Чистящий спрей универсальный", price: 180, oldPrice: 220, inStock: 60, brand: "Mr. Proper", cat: "Чистящие средства", type: "спрей" },
-    { name: "Средство для пола 1л", price: 150, inStock: 45, brand: "Mr. Proper", cat: "Средства для уборки", type: "жидкость" },
-    // Электроника
-    { name: "Наушники беспроводные", price: 2500, oldPrice: 3200, inStock: 15, brand: "JBL", cat: "Наушники и аудио", type: "наушники" },
-    { name: "Зарядное устройство USB-C", price: 850, inStock: 30, brand: "Samsung", cat: "Зарядные устройства", type: "зарядка" },
-    { name: "Чехол для смартфона", price: 450, oldPrice: 600, inStock: 50, brand: "Universal", cat: "Аксессуары", type: "чехол" },
-    { name: "Умная лампочка Wi-Fi", price: 1200, inStock: 20, brand: "Yeelight", cat: "Умный дом", type: "освещение" },
-    // Садоводство
-    { name: "Семена томатов Черри", price: 65, inStock: 100, brand: "Гавриш", cat: "Семена", type: "овощи" },
-    { name: "Семена огурцов", price: 55, oldPrice: 70, inStock: 80, brand: "Аэлита", cat: "Семена", type: "овощи" },
-    { name: "Удобрение универсальное 1кг", price: 250, inStock: 40, brand: "Фертика", cat: "Удобрения", type: "минеральное" },
-    { name: "Секатор садовый", price: 650, oldPrice: 800, inStock: 20, brand: "Fiskars", cat: "Садовый инструмент", type: "инструмент" },
-    { name: "Горшок керамический 3л", price: 350, inStock: 35, brand: "Lechuza", cat: "Горшки и кашпо", type: "горшок" },
-    { name: "Шланг поливочный 15м", price: 1200, oldPrice: 1500, inStock: 15, brand: "Gardena", cat: "Системы полива", type: "полив" },
+    // Одноразки
+    { name: "HQD Cuvie Plus 1200 Манго", price: 550, oldPrice: 650, inStock: 80, brand: "HQD", cat: "Одноразки", type: "одноразка" },
+    { name: "Elf Bar BC5000 Strawberry Ice", price: 1200, inStock: 40, brand: "Elf Bar", cat: "Одноразки", type: "одноразка" },
+    { name: "ISOK Air 800 Виноград", price: 350, inStock: 120, brand: "ISOK", cat: "Одноразки", type: "одноразка" },
+    // Жидкости и конструкторы
+    { name: "Brusko Salt 30ml Дыня", price: 350, inStock: 60, brand: "Brusko", cat: "Жидкости и конструкторы", type: "жидкость" },
+    { name: "Monster Drops 30ml Ягодный микс", price: 400, oldPrice: 450, inStock: 45, brand: "Monster Drops", cat: "Жидкости и конструкторы", type: "жидкость" },
+    // Стики для IQOS
+    { name: "HEETS Bronze Selection", price: 200, inStock: 150, brand: "HEETS", cat: "Стики для IQOS", type: "стики" },
+    { name: "HEETS Turquoise Selection", price: 200, inStock: 130, brand: "HEETS", cat: "Стики для IQOS", type: "стики" },
+    // Табак для трубок и самокруток
+    { name: "Mac Baren Original Choice 40г", price: 680, inStock: 35, brand: "Mac Baren", cat: "Табак для трубок и самокруток", type: "трубочный" },
+    { name: "Drum Original 30г", price: 520, oldPrice: 600, inStock: 50, brand: "Drum", cat: "Табак для трубок и самокруток", type: "самокруточный" },
+    // Табак для кальяна
+    { name: "Darkside Base 100г Grape Core", price: 850, inStock: 50, brand: "Darkside", cat: "Табак для кальяна", type: "кальянный" },
+    { name: "Musthave 125г Space Flavour", price: 950, oldPrice: 1100, inStock: 30, brand: "Musthave", cat: "Табак для кальяна", type: "кальянный" },
+    { name: "Adalya 50г Love 66", price: 350, oldPrice: 400, inStock: 100, brand: "Adalya", cat: "Табак для кальяна", type: "кальянный" },
+    // Угли для кальянов
+    { name: "Cocobrico 72шт", price: 450, inStock: 100, brand: "Cocobrico", cat: "Угли для кальянов", type: "угли" },
+    { name: "Crown 96шт", price: 550, inStock: 80, brand: "Crown", cat: "Угли для кальянов", type: "угли" },
+    // Кальяны
+    { name: "Кальян Khalil Mamoon Classic", price: 8500, oldPrice: 10000, inStock: 10, brand: "Khalil Mamoon", cat: "Кальяны", type: "кальян" },
+    // Сигареты
+    { name: "Parliament Night Blue", price: 280, inStock: 200, brand: "Parliament", cat: "Сигареты", type: "сигареты" },
+    { name: "Camel Blue", price: 260, inStock: 180, brand: "Camel", cat: "Сигареты", type: "сигареты" },
+    { name: "Winston XS Blue", price: 220, oldPrice: 250, inStock: 150, brand: "Winston", cat: "Сигареты", type: "сигареты" },
+    // Сигариллы
+    { name: "Captain Black Dark Crema", price: 450, inStock: 60, brand: "Captain Black", cat: "Сигариллы", type: "сигариллы" },
+    { name: "Handelsgold Chocolate", price: 320, inStock: 40, brand: "Handelsgold", cat: "Сигариллы", type: "сигариллы" },
+    // Жевательный табак
+    { name: "Odens Cold Dry Slim", price: 380, inStock: 90, brand: "Odens", cat: "Жевательный табак", type: "жевательный" },
+    { name: "Siberia -80 Degrees", price: 450, inStock: 70, brand: "Siberia", cat: "Жевательный табак", type: "жевательный" },
+    // Вейп-устройства
+    { name: "Brusko Minican 3 POD", price: 1800, oldPrice: 2200, inStock: 25, brand: "Brusko", cat: "Вейп-устройства", type: "pod" },
+    // Картриджи и испарители
+    { name: "Brusko Minican картридж 1.0 Ом", price: 250, inStock: 100, brand: "Brusko", cat: "Картриджи и испарители", type: "картридж" },
+    // Зажигалки
+    { name: "Зажигалка Zippo Classic", price: 3500, inStock: 30, brand: "Zippo", cat: "Зажигалки", type: "зажигалка" },
+    { name: "Зажигалка Cricket Original", price: 120, inStock: 200, brand: "Cricket", cat: "Зажигалки", type: "зажигалка" },
+    // Энергетики
+    { name: "Swonq Energy 500ml Original", price: 180, inStock: 100, brand: "Swonq", cat: "Swonq", type: "энергетик" },
+    { name: "HQD Energy Mango 473ml", price: 200, inStock: 80, brand: "HQD", cat: "HQD", type: "энергетик" },
+    { name: "Cataclism Berry Blast 500ml", price: 220, oldPrice: 260, inStock: 60, brand: "Cataclism", cat: "Cataclism", type: "энергетик" },
   ];
 
   for (const p of products) {
@@ -161,9 +163,9 @@ async function main() {
   const existingSlides = await prisma.sliderImage.findMany();
   if (existingSlides.length === 0) {
     const slidesData = [
-      { title: "Весенние скидки до 30%", subtitle: "На продукты питания и бытовую химию", imageUrl: "/slider/slide1.svg", link: "/catalog/produkty-pitaniya", order: 1 },
-      { title: "Новинки электроники", subtitle: "Умный дом и аксессуары", imageUrl: "/slider/slide2.svg", link: "/catalog/elektronika", order: 2 },
-      { title: "Бесплатная доставка", subtitle: "При заказе от 3 000 руб.", imageUrl: "/slider/slide3.svg", link: "/catalog", order: 3 },
+      { title: "Табак для кальяна", subtitle: "Более 200 вкусов от топовых брендов", imageUrl: "/slider/slide1.svg", link: "/catalog/dlya-kalyanov", order: 1 },
+      { title: "Одноразки и вейпы", subtitle: "HQD, Elf Bar, Brusko и другие", imageUrl: "/slider/slide2.svg", link: "/catalog/odnorazki", order: 2 },
+      { title: "Оптовые цены", subtitle: "Скидки от 10% при покупке от 5000 руб.", imageUrl: "/slider/slide3.svg", link: "/wholesale", order: 3 },
     ];
     for (const slide of slidesData) {
       await prisma.sliderImage.create({ data: slide });
@@ -173,32 +175,29 @@ async function main() {
   // Sample news
   const newsItems = [
     {
-      title: "Открытие нового магазина ТОПХИТ",
-      content: "<p>Рады сообщить об открытии нового магазина <strong>ТОПХИТ</strong> в Москве!</p><p>Приглашаем всех на торжественное открытие. В первые дни работы — скидки до <strong>20%</strong> на весь ассортимент.</p><p>Подробнее: <a href='/catalog'>перейти в каталог</a></p>",
+      title: "Открытие магазина ТАБАКОТОП",
+      content: "<p>Рады сообщить об открытии интернет-магазина <strong>ТАБАКОТОП</strong>!</p><p>В нашем ассортименте — табак для кальяна, одноразки, сигареты, вейпы, энергетики и аксессуары. В честь открытия — скидки до <strong>15%</strong> на весь ассортимент.</p><p><a href='/catalog'>Перейти в каталог</a></p>",
       published: true,
     },
     {
-      title: "Акция: скидки на бытовую химию",
-      content: "<p>Только на этой неделе — скидки до <strong>30%</strong> на все средства для стирки и уборки.</p><p>Успейте воспользоваться выгодным предложением!</p><p><a href='/catalog/bytovaya-himiya'>Смотреть товары со скидкой →</a></p>",
-      published: true,
-    },
-    {
-      title: "Новый раздел: Садоводство",
-      content: "<p>Мы расширили ассортимент! Теперь у нас доступны товары для сада и огорода:</p><ul><li>Семена овощей и цветов</li><li>Удобрения</li><li>Садовый инструмент</li><li>Системы полива</li></ul><p><a href='/catalog/sadovodstvo'>Перейти в раздел →</a></p>",
+      title: "Новые вкусы Darkside в наличии",
+      content: "<p>Поступление новых вкусов <strong>Darkside Base</strong> и <strong>Darkside Core</strong>.</p><p>Успейте попробовать лимитированные миксы!</p><p><a href='/catalog/dlya-kalyanov'>Смотреть табак для кальяна →</a></p>",
       published: true,
     },
   ];
 
-  for (const n of newsItems) {
-    const s = slug(n.title);
+  for (const item of newsItems) {
+    const s = slug(item.title);
     await prisma.news.upsert({
       where: { slug: s },
       update: {},
-      create: { title: n.title, slug: s, content: n.content, published: n.published },
+      create: { title: item.title, slug: s, content: item.content, published: item.published, excerpt: item.content.replace(/<[^>]+>/g, "").slice(0, 150) },
     });
   }
 
-  console.log("Seed completed successfully");
+  console.log("Seed completed!");
 }
 
-main().then(() => prisma.$disconnect()).catch((e) => { console.error(e); prisma.$disconnect(); process.exit(1); });
+main()
+  .catch((e) => { console.error(e); process.exit(1); })
+  .finally(() => prisma.$disconnect());

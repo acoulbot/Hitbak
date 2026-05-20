@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { verifyToken, getTokenFromRequest } from "@/lib/auth";
 import { slugify } from "@/lib/slugify";
+import { autoDetectCategory } from "@/lib/autoCategory";
 import * as XLSX from "xlsx";
 
 function checkAdmin(request: Request): boolean {
@@ -263,7 +264,12 @@ export async function POST(request: Request) {
     const volume = row.volume != null && row.volume !== "" ? Number(row.volume) : null;
     const packSize = row.packSize != null && row.packSize !== "" ? Number(row.packSize) : null;
 
-    const categoryId = (row.category ? catByName.get(String(row.category).toLowerCase()) : undefined) || defaultCatId;
+    let categoryId = row.category ? catByName.get(String(row.category).toLowerCase()) : undefined;
+    if (!categoryId) {
+      const detected = autoDetectCategory(name);
+      if (detected) categoryId = catByName.get(detected.toLowerCase());
+    }
+    categoryId = categoryId || defaultCatId;
 
     const codeStr = row.code ? String(row.code) : "";
     const barcodeStr = row.barcode ? String(row.barcode) : "";

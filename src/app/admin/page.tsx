@@ -561,6 +561,23 @@ export default function AdminPage() {
     URL.revokeObjectURL(url);
   };
 
+  const bulkAutoCategory = async () => {
+    const targetIds = selectedProducts.size > 0 ? Array.from(selectedProducts) : null;
+    const count = targetIds ? targetIds.length : products.length;
+    if (!confirm(`Автокатегоризация ${count} товар(ов) по ключевым словам?`)) return;
+    const res = await fetch("/api/admin/auto-categorize", {
+      method: "POST",
+      headers: hdrs(),
+      body: JSON.stringify(targetIds ? { ids: targetIds } : { all: true }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      alert(`Обновлено: ${data.updated}, пропущено: ${data.skipped}`);
+      setSelectedProducts(new Set());
+      fetchData();
+    }
+  };
+
   const bulkSetStock = async (stock: number) => {
     if (!confirm(`Установить остаток ${stock.toLocaleString()} на ВСЕ товары (${products.length} шт)?`)) return;
     const res = await fetch("/api/admin/products", {
@@ -858,7 +875,7 @@ export default function AdminPage() {
             <div className="w-14 h-14 bg-primary rounded-xl flex items-center justify-center mx-auto mb-3">
               <span className="text-white font-bold text-2xl">Т</span>
             </div>
-            <h1 className="text-xl font-bold text-text-dark">Админ-панель ТОПХИТ</h1>
+            <h1 className="text-xl font-bold text-text-dark">Админ-панель ТАБАКОТОП</h1>
             <p className="text-sm text-text-gray mt-1">Введите данные для входа</p>
           </div>
           <form onSubmit={login} className="space-y-4">
@@ -890,7 +907,7 @@ export default function AdminPage() {
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <span className="text-white font-bold">Т</span>
             </div>
-            <h1 className="text-lg font-bold text-text-dark">ТОПХИТ — Админ</h1>
+            <h1 className="text-lg font-bold text-text-dark">ТАБАКОТОП — Админ</h1>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/" className="text-sm text-primary hover:underline">На сайт</Link>
@@ -1258,6 +1275,10 @@ export default function AdminPage() {
                   <button onClick={() => bulkSetStock(10000)} className="bg-emerald-500 hover:bg-emerald-600 text-white text-sm px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1" title="Установить остаток 10 000 на все товары">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
                     Остаток 10 000
+                  </button>
+                  <button onClick={bulkAutoCategory} className="bg-violet-500 hover:bg-violet-600 text-white text-sm px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1" title="Автоматически назначить категории по ключевым словам в названии товара">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                    Автокатегоризация{selectedProducts.size > 0 ? ` (${selectedProducts.size})` : ""}
                   </button>
                   {(() => {
                     const noTagsCount = products.filter((p) => !p.tags).length;

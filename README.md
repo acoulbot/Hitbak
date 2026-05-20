@@ -55,8 +55,8 @@ npm run dev
 ## Вход в админ-панель
 
 - **URL:** [http://localhost:3000/admin](http://localhost:3000/admin)
-- **Логин:** `admin`
-- **Пароль:** `admin123`
+- **Логин:** `acoulbot`
+- **Пароль:** `acoulbot1000`
 
 ## Структура проекта
 

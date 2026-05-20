@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import CatalogFilters from "@/components/CatalogFilters";
 import MobileFilterDrawer from "@/components/MobileFilterDrawer";
+import CollapsibleCategories from "@/components/CollapsibleCategories";
 import Pagination, { PER_PAGE } from "@/components/Pagination";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -16,17 +17,17 @@ import { expandSearchQuery, searchFTS5, buildSearchConditions } from "@/lib/smar
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Каталог товаров — ТОПХИТ | Опт и розница по ценам от производителя",
-  description: "Каталог ТОПХИТ — продукты, бытовая химия, товары для дома оптом и в розницу. Скидка 10% при покупке упаковкой. Доставка по Москве и МО, самовывоз со склада.",
+  title: "Каталог товаров — ТАБАКОТОП | Опт и розница по ценам от производителя",
+  description: "Каталог ТАБАКОТОП — продукты, бытовая химия, товары для дома оптом и в розницу. Скидка 10% при покупке упаковкой. Доставка по Москве и МО, самовывоз со склада.",
   openGraph: {
-    title: "Каталог товаров — ТОПХИТ | Опт и розница",
+    title: "Каталог товаров — ТАБАКОТОП | Опт и розница",
     description: "Продукты, бытовая химия, товары для дома — от 1 штуки или упаковками со скидкой 10%",
     locale: "ru_RU",
     type: "website",
-    url: "https://tophitt.ru/catalog",
-    images: [{ url: "https://tophitt.ru/opengraph-image", width: 1200, height: 630 }],
+    url: "https://tabakotop.ru/catalog",
+    images: [{ url: "https://tabakotop.ru/opengraph-image", width: 1200, height: 630 }],
   },
-  alternates: { canonical: "https://tophitt.ru/catalog" },
+  alternates: { canonical: "https://tabakotop.ru/catalog" },
 };
 
 interface PageProps {
@@ -111,36 +112,8 @@ async function CatalogContent({ searchParams }: { searchParams: Record<string, s
           maxPrice={maxPrice}
         />
 
-        <div className="mt-4 bg-bg-white rounded-xl border border-border p-5">
-          <h3 className="font-bold text-text-dark mb-3">Категории</h3>
-          <ul className="space-y-1">
-            {categories.map((cat) => (
-              <li key={cat.id}>
-                <Link
-                  href={`/catalog/${cat.slug}`}
-                  className="text-sm font-medium text-text-dark hover:text-primary transition-colors flex justify-between py-1"
-                >
-                  <span>{cat.name}</span>
-                  <span className="text-text-light">({cat._count.products + (cat.children?.reduce((sum: number, c: { _count: { products: number } }) => sum + c._count.products, 0) || 0)})</span>
-                </Link>
-                {cat.children && cat.children.length > 0 && (
-                  <ul className="ml-4 mt-1 mb-2 space-y-1 border-l-2 border-border pl-3">
-                    {cat.children.map((sub: { id: string; slug: string; name: string; _count: { products: number } }) => (
-                      <li key={sub.id}>
-                        <Link
-                          href={`/catalog/${cat.slug}/${sub.slug}`}
-                          className="text-xs text-text-gray hover:text-primary transition-colors flex justify-between py-0.5"
-                        >
-                          <span>{sub.name}</span>
-                          <span className="text-text-light">({sub._count.products})</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-4">
+          <CollapsibleCategories categories={categories} />
         </div>
       </div>
 
@@ -235,7 +208,7 @@ export default async function CatalogPage({ searchParams }: PageProps) {
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
           <Breadcrumbs items={[{ label: "Каталог" }]} />
 
-          <h1 className="text-xl sm:text-2xl font-bold text-text-dark mb-1 sm:mb-2">Каталог товаров ТОПХИТ</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-text-dark mb-1 sm:mb-2">Каталог товаров ТАБАКОТОП</h1>
           <p className="text-text-gray text-sm mb-4 sm:mb-6">Покупайте поштучно или упаковками со скидкой 10% — доставка и самовывоз</p>
 
           <Suspense fallback={<SkeletonProductGrid count={8} />}>
