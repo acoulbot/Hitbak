@@ -110,10 +110,10 @@ export default function Header() {
       </div>
 
       {/* Main header */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-1 sm:py-1.5">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-0">
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
-          <Link href="/" className="flex-shrink-0 group -my-2">
+          <Link href="/" className="flex-shrink-0 group -my-6 sm:-my-10">
             <img
               src="/logo-small.png"
               alt="ТАБАКОТОП"
