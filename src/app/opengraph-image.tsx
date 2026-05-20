@@ -30,22 +30,14 @@ export default function OGImage() {
             marginBottom: "32px",
           }}
         >
-          <div
-            style={{
-              width: "80px",
-              height: "80px",
-              background: "#D4A574",
-              borderRadius: "20px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "40px",
-              color: "#2C1810",
-              fontWeight: 800,
-            }}
-          >
-            TT
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://tabakotop.ru/logo.png"
+            alt=""
+            width={120}
+            height={120}
+            style={{ borderRadius: "20px" }}
+          />
           <div
             style={{
               fontSize: "72px",

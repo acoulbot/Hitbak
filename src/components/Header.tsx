@@ -113,16 +113,12 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-4">
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
-          <Link href="/" className="flex-shrink-0">
-            <div className="flex items-center gap-2 sm:gap-3">
-              <div className="w-10 h-10 sm:w-14 sm:h-14 bg-primary rounded-xl flex items-center justify-center text-white font-extrabold text-lg sm:text-xl shadow-md">
-                TT
-              </div>
-              <div>
-                <h1 className="text-xl sm:text-2xl font-extrabold text-primary leading-tight font-heading tracking-tight">ТАБАКОТОП</h1>
-                <p className="text-[10px] sm:text-xs text-text-gray leading-tight tracking-wide">табачная продукция</p>
-              </div>
-            </div>
+          <Link href="/" className="flex-shrink-0 group">
+            <img
+              src="/logo-small.png"
+              alt="ТАБАКОТОП"
+              className="h-10 sm:h-14 w-auto transition-transform duration-500 ease-out group-hover:scale-105 group-hover:rotate-[2deg]"
+            />
           </Link>
 
           {/* Search with autocomplete - hidden on mobile */}

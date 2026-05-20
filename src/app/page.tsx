@@ -150,9 +150,9 @@ export default async function HomePage() {
                 <div className="flex items-center justify-between mb-4 sm:mb-6">
                   <div className="flex items-center gap-2 sm:gap-3">
                     <span className="text-xl sm:text-2xl">{"\u{1F525}"}</span>
-                    <h2 className="font-heading text-lg sm:text-2xl font-bold text-text-dark">Акции и скидки</h2>
+                    <h2 className="font-heading text-lg sm:text-2xl font-bold text-text-dark">Специальные условия</h2>
                   </div>
-                  <Link href="/catalog?sort=price_asc" className="text-danger hover:underline text-xs sm:text-sm font-medium">Все акции &#8594;</Link>
+                  <Link href="/catalog?sort=price_asc" className="text-danger hover:underline text-xs sm:text-sm font-medium">Все предложения &#8594;</Link>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
                   {saleProducts.map((product) => (

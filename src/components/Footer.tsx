@@ -8,8 +8,7 @@ export default function Footer() {
           {/* Company info */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-extrabold text-sm">TT</div>
-              <span className="text-lg font-bold">ТАБАКОТОП</span>
+              <img src="/logo-small.png" alt="ТАБАКОТОП" className="h-10 w-auto brightness-0 invert" />
             </div>
             <p className="text-white/75 text-sm">
               Широкий ассортимент табачной продукции: табак для кальяна, одноразки, сигареты, махорка и аксессуары для курения.
