@@ -22,15 +22,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Некорректный email" }, { status: 400 });
   }
 
+  const extra = [email ? `Email: ${email}` : "", comment || ""].filter(Boolean).join(" | ");
+
   if (items && Array.isArray(items) && items.length > 0) {
+    const itemsText = items.map((i: { name: string; quantity: number }) => `${i.name} x${i.quantity}`).join("; ");
     const order = await prisma.quickOrder.create({
       data: {
-        name,
+        name: extra ? `${name} [${extra}]` : name,
         phone,
         productId: "cart-order",
-        productName: items.map((i: { name: string; quantity: number }) => `${i.name} x${i.quantity}`).join("; "),
+        productName: itemsText,
         quantity: items.reduce((s: number, i: { quantity: number }) => s + i.quantity, 0),
-        comment: [email ? `Email: ${email}` : "", comment || ""].filter(Boolean).join(" | "),
       },
     });
     return NextResponse.json({ success: true, id: order.id });
@@ -42,12 +44,11 @@ export async function POST(req: NextRequest) {
 
   const order = await prisma.quickOrder.create({
     data: {
-      name,
+      name: extra ? `${name} [${extra}]` : name,
       phone,
       productId,
       productName: productName || "",
       quantity: quantity || 1,
-      comment: [email ? `Email: ${email}` : "", comment || ""].filter(Boolean).join(" | "),
     },
   });
 
