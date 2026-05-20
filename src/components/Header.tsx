@@ -117,7 +117,7 @@ export default function Header() {
             <img
               src="/logo-small.png"
               alt="ТАБАКОТОП"
-              className="h-10 sm:h-14 w-auto transition-transform duration-500 ease-out group-hover:scale-105 group-hover:rotate-[2deg]"
+              className="h-28 sm:h-40 w-auto transition-transform duration-500 ease-out group-hover:scale-105 group-hover:rotate-[2deg]"
             />
           </Link>
 
