@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import CatalogFilters from "@/components/CatalogFilters";
 import MobileFilterDrawer from "@/components/MobileFilterDrawer";
+import CollapsibleCategories from "@/components/CollapsibleCategories";
 import Pagination, { PER_PAGE } from "@/components/Pagination";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -111,36 +112,8 @@ async function CatalogContent({ searchParams }: { searchParams: Record<string, s
           maxPrice={maxPrice}
         />
 
-        <div className="mt-4 bg-bg-white rounded-xl border border-border p-5">
-          <h3 className="font-bold text-text-dark mb-3">Категории</h3>
-          <ul className="space-y-1">
-            {categories.map((cat) => (
-              <li key={cat.id}>
-                <Link
-                  href={`/catalog/${cat.slug}`}
-                  className="text-sm font-medium text-text-dark hover:text-primary transition-colors flex justify-between py-1"
-                >
-                  <span>{cat.name}</span>
-                  <span className="text-text-light">({cat._count.products + (cat.children?.reduce((sum: number, c: { _count: { products: number } }) => sum + c._count.products, 0) || 0)})</span>
-                </Link>
-                {cat.children && cat.children.length > 0 && (
-                  <ul className="ml-4 mt-1 mb-2 space-y-1 border-l-2 border-border pl-3">
-                    {cat.children.map((sub: { id: string; slug: string; name: string; _count: { products: number } }) => (
-                      <li key={sub.id}>
-                        <Link
-                          href={`/catalog/${cat.slug}/${sub.slug}`}
-                          className="text-xs text-text-gray hover:text-primary transition-colors flex justify-between py-0.5"
-                        >
-                          <span>{sub.name}</span>
-                          <span className="text-text-light">({sub._count.products})</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-4">
+          <CollapsibleCategories categories={categories} />
         </div>
       </div>
 

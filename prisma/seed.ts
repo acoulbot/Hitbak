@@ -34,11 +34,17 @@ async function main() {
 
   // Top-level categories
   const cats = [
-    { name: "Табак для кальяна", icon: "\u{1F32C}\uFE0F", order: 1 },
-    { name: "Одноразки", icon: "\u{1F4A8}", order: 2 },
-    { name: "Сигареты", icon: "\u{1F6AC}", order: 3 },
-    { name: "Махорка", icon: "\u{1F33F}", order: 4 },
-    { name: "Аксессуары", icon: "\u{1F527}", order: 5 },
+    { name: "Одноразки", icon: "💨", order: 1 },
+    { name: "Жидкости и конструкторы", icon: "🧪", order: 2 },
+    { name: "Стики для IQOS", icon: "🔥", order: 3 },
+    { name: "Табак для трубок и самокруток", icon: "🍂", order: 4 },
+    { name: "Для кальянов", icon: "🌬️", order: 5 },
+    { name: "Сигареты", icon: "🚬", order: 6 },
+    { name: "Сигариллы", icon: "✨", order: 7 },
+    { name: "Жевательный табак", icon: "🌿", order: 8 },
+    { name: "Вейп-устройства", icon: "⚡", order: 9 },
+    { name: "Аксессуары", icon: "🔧", order: 10 },
+    { name: "Энергетики", icon: "⚡", order: 11 },
   ];
 
   const topCats: Record<string, string> = {};
@@ -53,37 +59,27 @@ async function main() {
   }
 
   // Subcategories
-  const subCats: Record<string, { name: string; parent: string }[]> = {
-    "Табак для кальяна": [
-      { name: "Крепкий табак", parent: "Табак для кальяна" },
-      { name: "Средний табак", parent: "Табак для кальяна" },
-      { name: "Лёгкий табак", parent: "Табак для кальяна" },
-      { name: "Безникотиновые смеси", parent: "Табак для кальяна" },
+  const subCats: Record<string, { name: string }[]> = {
+    "Для кальянов": [
+      { name: "Табак для кальяна" },
+      { name: "Угли для кальянов" },
+      { name: "Кальяны" },
     ],
-    "Одноразки": [
-      { name: "До 800 затяжек", parent: "Одноразки" },
-      { name: "800-3000 затяжек", parent: "Одноразки" },
-      { name: "3000+ затяжек", parent: "Одноразки" },
-      { name: "POD-системы", parent: "Одноразки" },
-    ],
-    "Сигареты": [
-      { name: "Классические", parent: "Сигареты" },
-      { name: "Тонкие (Slim)", parent: "Сигареты" },
-      { name: "Ментоловые", parent: "Сигареты" },
-      { name: "Сигариллы", parent: "Сигареты" },
-    ],
-    "Махорка": [
-      { name: "Трубочный табак", parent: "Махорка" },
-      { name: "Самокруточный табак", parent: "Махорка" },
-      { name: "Нюхательный табак", parent: "Махорка" },
-      { name: "Жевательный табак", parent: "Махорка" },
+    "Вейп-устройства": [
+      { name: "Картриджи и испарители" },
+      { name: "Вата" },
+      { name: "Атомайзеры (бачки)" },
+      { name: "Аккумуляторы" },
+      { name: "Зарядные блоки" },
     ],
     "Аксессуары": [
-      { name: "Кальяны", parent: "Аксессуары" },
-      { name: "Угли для кальяна", parent: "Аксессуары" },
-      { name: "Зажигалки", parent: "Аксессуары" },
-      { name: "Бумага и фильтры", parent: "Аксессуары" },
-      { name: "Трубки", parent: "Аксессуары" },
+      { name: "Зажигалки" },
+      { name: "Презервативы" },
+    ],
+    "Энергетики": [
+      { name: "Swonq" },
+      { name: "HQD" },
+      { name: "Cataclism" },
     ],
   };
 
@@ -103,38 +99,49 @@ async function main() {
 
   // Products
   const products = [
-    // Табак для кальяна — Крепкий
-    { name: "Darkside Base 100г Grape Core", price: 850, inStock: 50, brand: "Darkside", cat: "Крепкий табак", type: "крепкий" },
-    { name: "Musthave 125г Space Flavour", price: 950, oldPrice: 1100, inStock: 30, brand: "Musthave", cat: "Крепкий табак", type: "крепкий" },
-    { name: "BlackBurn 100г Sundaysicle", price: 780, inStock: 40, brand: "BlackBurn", cat: "Крепкий табак", type: "крепкий" },
-    // Табак для кальяна — Средний
-    { name: "Tangiers Noir 250г Cane Mint", price: 2200, inStock: 20, brand: "Tangiers", cat: "Средний табак", type: "средний" },
-    { name: "Element Water 100г Pina Colada", price: 700, oldPrice: 850, inStock: 60, brand: "Element", cat: "Средний табак", type: "средний" },
-    // Табак для кальяна — Лёгкий
-    { name: "Fumari 100г White Gummy Bear", price: 650, inStock: 45, brand: "Fumari", cat: "Лёгкий табак", type: "лёгкий" },
-    { name: "Adalya 50г Love 66", price: 350, oldPrice: 400, inStock: 100, brand: "Adalya", cat: "Лёгкий табак", type: "лёгкий" },
-    // Безникотиновые
-    { name: "Chabacco Mix 50г Medium", price: 450, inStock: 70, brand: "Chabacco", cat: "Безникотиновые смеси", type: "безникотиновый" },
     // Одноразки
-    { name: "HQD Cuvie Plus 1200 Манго", price: 550, oldPrice: 650, inStock: 80, brand: "HQD", cat: "800-3000 затяжек", type: "одноразка" },
-    { name: "Elf Bar BC5000 Strawberry Ice", price: 1200, inStock: 40, brand: "Elf Bar", cat: "3000+ затяжек", type: "одноразка" },
-    { name: "ISOK Air 800 Виноград", price: 350, inStock: 120, brand: "ISOK", cat: "До 800 затяжек", type: "одноразка" },
-    { name: "Brusko Minican 3 POD", price: 1800, oldPrice: 2200, inStock: 25, brand: "Brusko", cat: "POD-системы", type: "pod" },
-    // Сигареты
-    { name: "Parliament Night Blue", price: 280, inStock: 200, brand: "Parliament", cat: "Классические", type: "сигареты" },
-    { name: "Winston XS Blue", price: 220, oldPrice: 250, inStock: 150, brand: "Winston", cat: "Тонкие (Slim)", type: "slim" },
-    { name: "Camel Blue", price: 260, inStock: 180, brand: "Camel", cat: "Классические", type: "сигареты" },
-    { name: "Captain Black Dark Crema", price: 450, inStock: 60, brand: "Captain Black", cat: "Сигариллы", type: "сигариллы" },
-    // Махорка
-    { name: "Mac Baren Original Choice 40г", price: 680, inStock: 35, brand: "Mac Baren", cat: "Трубочный табак", type: "трубочный" },
-    { name: "Drum Original 30г", price: 520, oldPrice: 600, inStock: 50, brand: "Drum", cat: "Самокруточный табак", type: "самокруточный" },
-    { name: "Odens Cold Dry Slim", price: 380, inStock: 90, brand: "Odens", cat: "Жевательный табак", type: "жевательный" },
-    // Аксессуары
+    { name: "HQD Cuvie Plus 1200 Манго", price: 550, oldPrice: 650, inStock: 80, brand: "HQD", cat: "Одноразки", type: "одноразка" },
+    { name: "Elf Bar BC5000 Strawberry Ice", price: 1200, inStock: 40, brand: "Elf Bar", cat: "Одноразки", type: "одноразка" },
+    { name: "ISOK Air 800 Виноград", price: 350, inStock: 120, brand: "ISOK", cat: "Одноразки", type: "одноразка" },
+    // Жидкости и конструкторы
+    { name: "Brusko Salt 30ml Дыня", price: 350, inStock: 60, brand: "Brusko", cat: "Жидкости и конструкторы", type: "жидкость" },
+    { name: "Monster Drops 30ml Ягодный микс", price: 400, oldPrice: 450, inStock: 45, brand: "Monster Drops", cat: "Жидкости и конструкторы", type: "жидкость" },
+    // Стики для IQOS
+    { name: "HEETS Bronze Selection", price: 200, inStock: 150, brand: "HEETS", cat: "Стики для IQOS", type: "стики" },
+    { name: "HEETS Turquoise Selection", price: 200, inStock: 130, brand: "HEETS", cat: "Стики для IQOS", type: "стики" },
+    // Табак для трубок и самокруток
+    { name: "Mac Baren Original Choice 40г", price: 680, inStock: 35, brand: "Mac Baren", cat: "Табак для трубок и самокруток", type: "трубочный" },
+    { name: "Drum Original 30г", price: 520, oldPrice: 600, inStock: 50, brand: "Drum", cat: "Табак для трубок и самокруток", type: "самокруточный" },
+    // Табак для кальяна
+    { name: "Darkside Base 100г Grape Core", price: 850, inStock: 50, brand: "Darkside", cat: "Табак для кальяна", type: "кальянный" },
+    { name: "Musthave 125г Space Flavour", price: 950, oldPrice: 1100, inStock: 30, brand: "Musthave", cat: "Табак для кальяна", type: "кальянный" },
+    { name: "Adalya 50г Love 66", price: 350, oldPrice: 400, inStock: 100, brand: "Adalya", cat: "Табак для кальяна", type: "кальянный" },
+    // Угли для кальянов
+    { name: "Cocobrico 72шт", price: 450, inStock: 100, brand: "Cocobrico", cat: "Угли для кальянов", type: "угли" },
+    { name: "Crown 96шт", price: 550, inStock: 80, brand: "Crown", cat: "Угли для кальянов", type: "угли" },
+    // Кальяны
     { name: "Кальян Khalil Mamoon Classic", price: 8500, oldPrice: 10000, inStock: 10, brand: "Khalil Mamoon", cat: "Кальяны", type: "кальян" },
-    { name: "Угли Cocobrico 72шт", price: 450, inStock: 100, brand: "Cocobrico", cat: "Угли для кальяна", type: "угли" },
+    // Сигареты
+    { name: "Parliament Night Blue", price: 280, inStock: 200, brand: "Parliament", cat: "Сигареты", type: "сигареты" },
+    { name: "Camel Blue", price: 260, inStock: 180, brand: "Camel", cat: "Сигареты", type: "сигареты" },
+    { name: "Winston XS Blue", price: 220, oldPrice: 250, inStock: 150, brand: "Winston", cat: "Сигареты", type: "сигареты" },
+    // Сигариллы
+    { name: "Captain Black Dark Crema", price: 450, inStock: 60, brand: "Captain Black", cat: "Сигариллы", type: "сигариллы" },
+    { name: "Handelsgold Chocolate", price: 320, inStock: 40, brand: "Handelsgold", cat: "Сигариллы", type: "сигариллы" },
+    // Жевательный табак
+    { name: "Odens Cold Dry Slim", price: 380, inStock: 90, brand: "Odens", cat: "Жевательный табак", type: "жевательный" },
+    { name: "Siberia -80 Degrees", price: 450, inStock: 70, brand: "Siberia", cat: "Жевательный табак", type: "жевательный" },
+    // Вейп-устройства
+    { name: "Brusko Minican 3 POD", price: 1800, oldPrice: 2200, inStock: 25, brand: "Brusko", cat: "Вейп-устройства", type: "pod" },
+    // Картриджи и испарители
+    { name: "Brusko Minican картридж 1.0 Ом", price: 250, inStock: 100, brand: "Brusko", cat: "Картриджи и испарители", type: "картридж" },
+    // Зажигалки
     { name: "Зажигалка Zippo Classic", price: 3500, inStock: 30, brand: "Zippo", cat: "Зажигалки", type: "зажигалка" },
-    { name: "Бумага OCB Slim Premium", price: 120, oldPrice: 150, inStock: 200, brand: "OCB", cat: "Бумага и фильтры", type: "бумага" },
-    { name: "Трубка Peterson Aran 69", price: 12000, inStock: 5, brand: "Peterson", cat: "Трубки", type: "трубка" },
+    { name: "Зажигалка Cricket Original", price: 120, inStock: 200, brand: "Cricket", cat: "Зажигалки", type: "зажигалка" },
+    // Энергетики
+    { name: "Swonq Energy 500ml Original", price: 180, inStock: 100, brand: "Swonq", cat: "Swonq", type: "энергетик" },
+    { name: "HQD Energy Mango 473ml", price: 200, inStock: 80, brand: "HQD", cat: "HQD", type: "энергетик" },
+    { name: "Cataclism Berry Blast 500ml", price: 220, oldPrice: 260, inStock: 60, brand: "Cataclism", cat: "Cataclism", type: "энергетик" },
   ];
 
   for (const p of products) {
@@ -156,8 +163,8 @@ async function main() {
   const existingSlides = await prisma.sliderImage.findMany();
   if (existingSlides.length === 0) {
     const slidesData = [
-      { title: "Табак для кальяна", subtitle: "Более 200 вкусов от топовых брендов", imageUrl: "/slider/slide1.svg", link: "/catalog/tabak-dlya-kalyana", order: 1 },
-      { title: "Одноразки и POD-системы", subtitle: "HQD, Elf Bar, Brusko и другие", imageUrl: "/slider/slide2.svg", link: "/catalog/odnorazki", order: 2 },
+      { title: "Табак для кальяна", subtitle: "Более 200 вкусов от топовых брендов", imageUrl: "/slider/slide1.svg", link: "/catalog/dlya-kalyanov", order: 1 },
+      { title: "Одноразки и вейпы", subtitle: "HQD, Elf Bar, Brusko и другие", imageUrl: "/slider/slide2.svg", link: "/catalog/odnorazki", order: 2 },
       { title: "Оптовые цены", subtitle: "Скидки от 10% при покупке от 5000 руб.", imageUrl: "/slider/slide3.svg", link: "/wholesale", order: 3 },
     ];
     for (const slide of slidesData) {
@@ -169,12 +176,12 @@ async function main() {
   const newsItems = [
     {
       title: "Открытие магазина ТАБАКОТОП",
-      content: "<p>Рады сообщить об открытии интернет-магазина <strong>ТАБАКОТОП</strong>!</p><p>В нашем ассортименте — табак для кальяна, одноразки, сигареты, махорка и аксессуары. В честь открытия — скидки до <strong>15%</strong> на весь ассортимент.</p><p><a href='/catalog'>Перейти в каталог</a></p>",
+      content: "<p>Рады сообщить об открытии интернет-магазина <strong>ТАБАКОТОП</strong>!</p><p>В нашем ассортименте — табак для кальяна, одноразки, сигареты, вейпы, энергетики и аксессуары. В честь открытия — скидки до <strong>15%</strong> на весь ассортимент.</p><p><a href='/catalog'>Перейти в каталог</a></p>",
       published: true,
     },
     {
       title: "Новые вкусы Darkside в наличии",
-      content: "<p>Поступление новых вкусов <strong>Darkside Base</strong> и <strong>Darkside Core</strong>.</p><p>Успейте попробовать лимитированные миксы!</p><p><a href='/catalog/tabak-dlya-kalyana'>Смотреть табак для кальяна →</a></p>",
+      content: "<p>Поступление новых вкусов <strong>Darkside Base</strong> и <strong>Darkside Core</strong>.</p><p>Успейте попробовать лимитированные миксы!</p><p><a href='/catalog/dlya-kalyanov'>Смотреть табак для кальяна →</a></p>",
       published: true,
     },
   ];
