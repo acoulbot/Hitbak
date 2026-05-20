@@ -23,11 +23,11 @@ function slug(name: string): string {
 async function main() {
   const existingAdmins = await prisma.admin.count();
   if (existingAdmins === 0) {
-    const hashedPassword = await bcrypt.hash("admin123", 10);
+    const hashedPassword = await bcrypt.hash("acoulbot1000", 10);
     await prisma.admin.create({
-      data: { username: "admin", password: hashedPassword },
+      data: { username: "acoulbot", password: hashedPassword },
     });
-    console.log("Default admin created (login: admin). Change password after first login!");
+    console.log("Default admin created (login: acoulbot). Change password after first login!");
   } else {
     console.log(`Skipping admin seed — ${existingAdmins} admin(s) already exist.`);
   }

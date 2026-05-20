@@ -72,8 +72,8 @@ echo   Zapusk servera...
 echo.
 echo   Sajt:         http://localhost:3000
 echo   Admin-panel:  http://localhost:3000/admin
-echo   Login: admin
-echo   Password: admin123
+echo   Login: acoulbot
+echo   Password: acoulbot1000
 echo ============================================
 echo.
 echo Dlya ostanovki nazmite Ctrl+C
