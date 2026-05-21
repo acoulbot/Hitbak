@@ -110,60 +110,35 @@ export default async function AboutPage() {
               <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: deliveryPage.content }} />
             ) : (
               <>
-                <p className="text-text-gray mb-6">Ваши покупки — наша забота. Доставляем товары через проверенных партнёров по всей России.</p>
+                <p className="text-text-gray mb-6">Мы заботимся о том, чтобы ваш заказ был доставлен быстро и надёжно. Отправляем по всей России.</p>
 
                 <div className="rounded-xl overflow-hidden mb-6 border border-border">
-                  <Image src="/delivery-partners.png" alt="Доставка через Яндекс, OZON, СДЭК, Почта России" width={900} height={500} className="w-full h-auto" />
-                </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
-                  <a href="https://market.yandex.ru" target="_blank" rel="noopener noreferrer"
-                    className="bg-bg-light hover:bg-primary/5 border border-border hover:border-primary/30 rounded-xl p-4 flex flex-col items-center gap-2 transition-all">
-                    <div className="w-12 h-12 flex items-center justify-center">
-                      <svg viewBox="0 0 24 24" className="w-10 h-10" fill="none">
-                        <rect width="24" height="24" rx="6" fill="#FC3F1D" />
-                        <path d="M13.63 18.71h-2.05V7.87c-.83 0-1.67.17-2.24.68-.63.57-.89 1.37-.89 2.28 0 1.14.44 1.94 1.32 2.84l.36.37-3.08 4.67H4.7l2.74-4.17C6.27 13.2 5.63 11.97 5.63 10.67c0-3.01 2.05-4.99 5.41-4.99h2.59v13.03z" fill="white" />
-                      </svg>
-                    </div>
-                    <span className="text-xs sm:text-sm font-medium text-text-dark text-center">Яндекс Доставка</span>
-                    <span className="text-xs text-text-gray text-center">Курьером до двери</span>
-                  </a>
-                  <a href="https://ozon.ru" target="_blank" rel="noopener noreferrer"
-                    className="bg-bg-light hover:bg-primary/5 border border-border hover:border-primary/30 rounded-xl p-4 flex flex-col items-center gap-2 transition-all">
-                    <div className="w-12 h-12 flex items-center justify-center">
-                      <svg viewBox="0 0 100 32" className="w-16 h-8">
-                        <rect width="100" height="32" rx="4" fill="#005BFF" />
-                        <text x="50" y="23" textAnchor="middle" fill="white" fontSize="20" fontWeight="bold" fontFamily="Arial, sans-serif">OZON</text>
-                      </svg>
-                    </div>
-                    <span className="text-xs sm:text-sm font-medium text-text-dark text-center">OZON</span>
-                    <span className="text-xs text-text-gray text-center">Пункты выдачи</span>
-                  </a>
-                  <a href="https://cdek.ru" target="_blank" rel="noopener noreferrer"
-                    className="bg-bg-light hover:bg-primary/5 border border-border hover:border-primary/30 rounded-xl p-4 flex flex-col items-center gap-2 transition-all">
-                    <div className="w-12 h-12 flex items-center justify-center">
-                      <svg viewBox="0 0 100 32" className="w-16 h-8">
-                        <rect width="100" height="32" rx="4" fill="#00B33C" />
-                        <text x="50" y="23" textAnchor="middle" fill="white" fontSize="18" fontWeight="bold" fontFamily="Arial, sans-serif">CDEK</text>
-                      </svg>
-                    </div>
-                    <span className="text-xs sm:text-sm font-medium text-text-dark text-center">СДЭК</span>
-                    <span className="text-xs text-text-gray text-center">По всей России</span>
-                  </a>
-                  <a href="https://pochta.ru" target="_blank" rel="noopener noreferrer"
-                    className="bg-bg-light hover:bg-primary/5 border border-border hover:border-primary/30 rounded-xl p-4 flex flex-col items-center gap-2 transition-all">
-                    <div className="w-12 h-12 flex items-center justify-center">
-                      <svg viewBox="0 0 100 32" className="w-16 h-8">
-                        <rect width="100" height="32" rx="4" fill="#005BAC" />
-                        <text x="50" y="22" textAnchor="middle" fill="white" fontSize="11" fontWeight="bold" fontFamily="Arial, sans-serif">ПОЧТА РОССИИ</text>
-                      </svg>
-                    </div>
-                    <span className="text-xs sm:text-sm font-medium text-text-dark text-center">Почта России</span>
-                    <span className="text-xs text-text-gray text-center">В любой населённый пункт</span>
-                  </a>
+                  <Image src="/delivery-steps.jpg" alt="Этапы доставки: оформление заказа, согласование, отправка трек-номера, получение посылки" width={1200} height={400} className="w-full h-auto" />
                 </div>
 
                 <div className="mt-6 bg-bg-light rounded-xl p-4 md:p-5">
+                  <h3 className="font-bold text-text-dark mb-3">Как это работает</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-text-gray">
+                    <div className="flex items-start gap-2">
+                      <span className="text-primary mt-0.5 font-bold">1.</span>
+                      <span>Оформите заказ на сайте или свяжитесь с нами</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="text-primary mt-0.5 font-bold">2.</span>
+                      <span>Мы согласуем удобный способ и сроки доставки</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="text-primary mt-0.5 font-bold">3.</span>
+                      <span>Отправим посылку и пришлём трек-номер для отслеживания</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="text-primary mt-0.5 font-bold">4.</span>
+                      <span>Получите заказ в удобном для вас месте</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 bg-bg-light rounded-xl p-4 md:p-5">
                   <h3 className="font-bold text-text-dark mb-3">Условия доставки</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-text-gray">
                     <div className="flex items-start gap-2">
@@ -180,7 +155,7 @@ export default async function AboutPage() {
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-primary mt-0.5">&#10003;</span>
-                      <span>Самовывоз из пунктов выдачи партнёров</span>
+                      <span>Отслеживание посылки по трек-номеру</span>
                     </div>
                   </div>
                 </div>
@@ -310,7 +285,7 @@ export default async function AboutPage() {
                   name: "Как осуществляется доставка?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Доставка по Москве и МО, а также по всей России через Яндекс, OZON, СДЭК и Почту России. Доступен самовывоз: Москва, ул. Складочная, 1, стр. 18, Пн-Пт с 11 до 16ч.",
+                    text: "Доставка по Москве и МО, а также по всей России. Оформите заказ, мы согласуем способ доставки и отправим трек-номер. Доступен самовывоз: Москва, ул. Складочная, 1, стр. 18, Пн-Пт с 11 до 16ч.",
                   },
                 },
                 {
