@@ -195,6 +195,27 @@ async function main() {
     });
   }
 
+  // Default site settings
+  const defaultSettings: Record<string, string> = {
+    phone: "+7 (XXX) XXX-XX-XX",
+    email: "info@tabakotop.ru",
+    workHours: "ПН-СБ 10:00–20:00",
+    workHoursWeekend: "ВС: Выходной",
+    whatsapp: "",
+    telegram: "",
+    vk: "",
+    instagram: "",
+    address: "",
+  };
+
+  for (const [key, value] of Object.entries(defaultSettings)) {
+    await prisma.siteSetting.upsert({
+      where: { key },
+      update: {},
+      create: { key, value },
+    });
+  }
+
   console.log("Seed completed!");
 }
 

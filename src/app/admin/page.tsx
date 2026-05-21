@@ -342,6 +342,13 @@ export default function AdminPage() {
   const [adminSettings, setAdminSettings] = useState({ newUsername: "", currentPassword: "", newPassword: "" });
   const [adminSettingsMsg, setAdminSettingsMsg] = useState("");
 
+  const [siteSettings, setSiteSettings] = useState({
+    phone: "", email: "", address: "", workHours: "", workHoursWeekend: "",
+    whatsapp: "", telegram: "", vk: "", instagram: "",
+  });
+  const [siteSettingsMsg, setSiteSettingsMsg] = useState("");
+  const [siteSettingsLoaded, setSiteSettingsLoaded] = useState(false);
+
   const [slideForm, setSlideForm] = useState({
     title: "", subtitle: "", imageUrl: "", link: "", order: "0", active: true,
   });
@@ -396,6 +403,20 @@ export default function AdminPage() {
   useEffect(() => {
     startTransition(() => { fetchData(); });
   }, [fetchData]);
+
+  useEffect(() => {
+    if (activeTab === "settings" && token && !siteSettingsLoaded) {
+      fetch("/api/admin/site-settings", { headers: { Authorization: `Bearer ${token}` } })
+        .then(r => r.json())
+        .then(d => {
+          if (!d.error) {
+            setSiteSettings(prev => ({ ...prev, ...d }));
+            setSiteSettingsLoaded(true);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [activeTab, token, siteSettingsLoaded]);
 
   const login = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -626,6 +647,21 @@ export default function AdminPage() {
       setTimeout(() => setAdminSettingsMsg(""), 3000);
     } else {
       setAdminSettingsMsg(data.error || "Ошибка");
+    }
+  };
+
+  const saveSiteSettings = async () => {
+    setSiteSettingsMsg("");
+    const res = await fetch("/api/admin/site-settings", {
+      method: "PUT",
+      headers: hdrs(),
+      body: JSON.stringify(siteSettings),
+    });
+    if (res.ok) {
+      setSiteSettingsMsg("Настройки сохранены");
+      setTimeout(() => setSiteSettingsMsg(""), 3000);
+    } else {
+      setSiteSettingsMsg("Ошибка сохранения");
     }
   };
 
@@ -1702,7 +1738,82 @@ export default function AdminPage() {
 
         {/* Settings */}
         {activeTab === "settings" && (
-          <div className="max-w-lg">
+          <div className="max-w-2xl space-y-6">
+            {/* Site settings */}
+            <div className="bg-bg-white rounded-xl border border-border p-5">
+              <h2 className="font-bold text-text-dark mb-4">Настройки сайта</h2>
+              {siteSettingsMsg && (
+                <p className={`text-sm mb-4 ${siteSettingsMsg.includes("Ошибка") ? "text-danger" : "text-success"}`}>{siteSettingsMsg}</p>
+              )}
+              <div className="space-y-3">
+                <div>
+                  <label className="text-sm text-text-gray mb-1 block">Телефон</label>
+                  <input type="text" placeholder="+7 (999) 123-45-67" value={siteSettings.phone}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, phone: e.target.value })}
+                    className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                </div>
+                <div>
+                  <label className="text-sm text-text-gray mb-1 block">Email</label>
+                  <input type="email" placeholder="info@tabakotop.ru" value={siteSettings.email}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, email: e.target.value })}
+                    className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-sm text-text-gray mb-1 block">Режим работы (будни)</label>
+                    <input type="text" placeholder="ПН-СБ 10:00–20:00" value={siteSettings.workHours}
+                      onChange={(e) => setSiteSettings({ ...siteSettings, workHours: e.target.value })}
+                      className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                  </div>
+                  <div>
+                    <label className="text-sm text-text-gray mb-1 block">Выходные</label>
+                    <input type="text" placeholder="ВС: Выходной" value={siteSettings.workHoursWeekend}
+                      onChange={(e) => setSiteSettings({ ...siteSettings, workHoursWeekend: e.target.value })}
+                      className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-sm text-text-gray mb-1 block">Адрес</label>
+                  <input type="text" placeholder="г. Москва, ул. Пример, д. 1" value={siteSettings.address}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, address: e.target.value })}
+                    className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                </div>
+
+                <hr className="my-2 border-border" />
+                <h3 className="text-sm font-medium text-text-dark">Мессенджеры и соцсети</h3>
+
+                <div>
+                  <label className="text-sm text-text-gray mb-1 block">WhatsApp (ссылка)</label>
+                  <input type="text" placeholder="https://wa.me/79991234567" value={siteSettings.whatsapp}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, whatsapp: e.target.value })}
+                    className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                </div>
+                <div>
+                  <label className="text-sm text-text-gray mb-1 block">Telegram (ссылка)</label>
+                  <input type="text" placeholder="https://t.me/username" value={siteSettings.telegram}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, telegram: e.target.value })}
+                    className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                </div>
+                <div>
+                  <label className="text-sm text-text-gray mb-1 block">ВКонтакте (ссылка)</label>
+                  <input type="text" placeholder="https://vk.com/group" value={siteSettings.vk}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, vk: e.target.value })}
+                    className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                </div>
+                <div>
+                  <label className="text-sm text-text-gray mb-1 block">Instagram (ссылка)</label>
+                  <input type="text" placeholder="https://instagram.com/account" value={siteSettings.instagram}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, instagram: e.target.value })}
+                    className="w-full border border-border rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary" />
+                </div>
+
+                <button onClick={saveSiteSettings} className="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg transition-colors font-medium">
+                  Сохранить настройки сайта
+                </button>
+              </div>
+            </div>
+
+            {/* Account settings */}
             <div className="bg-bg-white rounded-xl border border-border p-5">
               <h2 className="font-bold text-text-dark mb-4">Настройки аккаунта</h2>
               {adminSettingsMsg && (

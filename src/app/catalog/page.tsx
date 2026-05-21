@@ -17,11 +17,11 @@ import { expandSearchQuery, searchFTS5, buildSearchConditions } from "@/lib/smar
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Каталог товаров — ТАБАКОТОП | Опт и розница по ценам от производителя",
-  description: "Каталог ТАБАКОТОП — продукты, бытовая химия, товары для дома оптом и в розницу. Скидка 10% при покупке упаковкой. Доставка по Москве и МО, самовывоз со склада.",
+  title: "Каталог товаров — ТАБАКОТОП | Табачная продукция оптом и в розницу",
+  description: "Каталог ТАБАКОТОП — табак для кальяна, одноразки, вейпы, сигареты, жидкости, стики для IQOS. Широкий ассортимент табачной продукции по лучшим ценам. Доставка по России.",
   openGraph: {
-    title: "Каталог товаров — ТАБАКОТОП | Опт и розница",
-    description: "Продукты, бытовая химия, товары для дома — от 1 штуки или упаковками со скидкой 10%",
+    title: "Каталог товаров — ТАБАКОТОП | Табачная продукция",
+    description: "Табак для кальяна, одноразки, вейпы, сигареты — широкий ассортимент табачной продукции по лучшим ценам",
     locale: "ru_RU",
     type: "website",
     url: "https://tabakotop.ru/catalog",
@@ -62,6 +62,7 @@ async function CatalogContent({ searchParams }: { searchParams: Record<string, s
   if (brands && brands.length > 0) where.brand = { in: brands };
   if (types && types.length > 0) where.productType = { in: types };
   if (colors && colors.length > 0) where.color = { in: colors };
+  if (searchParams.inStock === "1") where.inStock = { gt: 0 };
 
   let orderBy: Record<string, string> = {};
   switch (sort) {

@@ -15,6 +15,12 @@ interface SearchResult {
   category: { name: string; slug: string };
 }
 
+interface SiteSettingsData {
+  phone: string;
+  workHours: string;
+  workHoursWeekend: string;
+}
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -26,6 +32,15 @@ export default function Header() {
   const searchRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const router = useRouter();
+  const [settings, setSettings] = useState<SiteSettingsData>({ phone: "", workHours: "ПН-СБ 10:00\u201320:00", workHoursWeekend: "ВС: Выходной" });
+
+  useEffect(() => {
+    fetch("/api/site-settings").then(r => r.json()).then(d => {
+      if (d.phone) setSettings(s => ({ ...s, phone: d.phone }));
+      if (d.workHours) setSettings(s => ({ ...s, workHours: d.workHours }));
+      if (d.workHoursWeekend) setSettings(s => ({ ...s, workHoursWeekend: d.workHoursWeekend }));
+    }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const fetchCart = () => {
@@ -100,11 +115,13 @@ export default function Header() {
       <div className="bg-primary text-white">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between text-[11px] sm:text-sm">
           <div className="flex items-center gap-2 sm:gap-4">
-            <span>ПН-СБ 10:00–20:00</span>
-            <span className="hidden sm:inline">ВС: Выходной</span>
+            <span>{settings.workHours}</span>
+            <span className="hidden sm:inline">{settings.workHoursWeekend}</span>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
-            <a href="tel:+7XXXXXXXXXX" className="hover:text-white/80 transition-colors">+7 (XXX) XXX-XX-XX</a>
+            {settings.phone && (
+              <a href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`} className="hover:text-white/80 transition-colors">{settings.phone}</a>
+            )}
           </div>
         </div>
       </div>

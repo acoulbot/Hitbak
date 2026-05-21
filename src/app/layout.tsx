@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import ClientShell from "@/components/ClientShell";
+import MessengerButton from "@/components/MessengerButton";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -51,11 +53,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getSiteSettings();
+
+  const sameAs = [settings.vk, settings.telegram, settings.instagram].filter(Boolean);
+
   return (
     <html lang="ru" className={`h-full antialiased ${inter.variable} ${manrope.variable}`}>
       <head>
@@ -90,12 +96,12 @@ export default function RootLayout({
               logo: "https://tabakotop.ru/logo.png",
               contactPoint: {
                 "@type": "ContactPoint",
-                telephone: "+7-XXX-XXX-XX-XX",
+                telephone: settings.phone,
                 contactType: "customer service",
                 areaServed: "RU",
                 availableLanguage: "Russian",
               },
-              sameAs: [],
+              sameAs,
             }),
           }}
         />
@@ -108,8 +114,8 @@ export default function RootLayout({
               name: "ТАБАКОТОП",
               image: "https://tabakotop.ru/logo.png",
               url: "https://tabakotop.ru",
-              telephone: "+7-XXX-XXX-XX-XX",
-              email: "info@tabakotop.ru",
+              telephone: settings.phone,
+              email: settings.email,
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Москва",
@@ -127,6 +133,7 @@ export default function RootLayout({
         />
         {children}
         <ClientShell />
+        <MessengerButton whatsapp={settings.whatsapp} telegram={settings.telegram} />
       </body>
     </html>
   );
