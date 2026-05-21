@@ -72,6 +72,9 @@ export default function CatalogFilters({
   const [selectedColors, setSelectedColors] = useState<string[]>(
     searchParams.get("colors")?.split(",").filter(Boolean) || []
   );
+  const [inStockOnly, setInStockOnly] = useState(
+    searchParams.get("inStock") === "1"
+  );
 
   const applyFilters = () => {
     const params = new URLSearchParams();
@@ -80,6 +83,7 @@ export default function CatalogFilters({
     if (selectedBrands.length > 0) params.set("brands", selectedBrands.join(","));
     if (selectedTypes.length > 0) params.set("types", selectedTypes.join(","));
     if (selectedColors.length > 0) params.set("colors", selectedColors.join(","));
+    if (inStockOnly) params.set("inStock", "1");
     const sort = searchParams.get("sort");
     if (sort) params.set("sort", sort);
     const query = params.toString();
@@ -92,6 +96,7 @@ export default function CatalogFilters({
     setSelectedBrands([]);
     setSelectedTypes([]);
     setSelectedColors([]);
+    setInStockOnly(false);
     router.push("?");
   };
 
@@ -198,6 +203,19 @@ export default function CatalogFilters({
           </div>
         </FilterSection>
       )}
+
+      {/* In stock */}
+      <div className="mb-5">
+        <label className="flex items-center gap-2 text-sm text-text-gray cursor-pointer hover:text-text-dark transition-colors">
+          <input
+            type="checkbox"
+            checked={inStockOnly}
+            onChange={() => setInStockOnly(!inStockOnly)}
+            className="accent-primary rounded"
+          />
+          Только в наличии
+        </label>
+      </div>
 
       {/* Action buttons */}
       <div className="flex flex-col gap-2">

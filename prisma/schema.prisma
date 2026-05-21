@@ -268,3 +268,8 @@ model SearchSynonym {
   @@index([word])
   @@index([synonym])
 }
+
+model SiteSetting {
+  key   String @id
+  value String @default("")
+}
