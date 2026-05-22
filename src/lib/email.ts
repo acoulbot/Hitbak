@@ -6,7 +6,8 @@ const SMTP_HOST = process.env.SMTP_HOST || "localhost";
 const SMTP_PORT = parseInt(process.env.SMTP_PORT || "587", 10);
 const SMTP_USER = process.env.SMTP_USER || "";
 const SMTP_PASS = process.env.SMTP_PASS || "";
-const FROM_EMAIL = process.env.MAIL_FROM || "ТАБАКОТОП <noreply@tabakotop.ru>";
+const MAIL_FROM_RAW = process.env.MAIL_FROM || "ТАБАКОТОП <noreply@tabakotop.ru>";
+const FROM_EMAIL = MAIL_FROM_RAW.includes("<") ? MAIL_FROM_RAW.match(/<(.+?)>/)?.[1] || MAIL_FROM_RAW : MAIL_FROM_RAW;
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "acoulbot@gmail.ru";
 
 async function sendMail(to: string, subject: string, html: string) {
@@ -34,7 +35,7 @@ async function sendMail(to: string, subject: string, html: string) {
     auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS } : undefined,
   });
 
-  await transporter.sendMail({ from: FROM_EMAIL, to, subject, html });
+  await transporter.sendMail({ from: MAIL_FROM_RAW, to, subject, html });
 }
 
 interface OrderItem {
