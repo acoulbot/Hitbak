@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 
 const SMTP_SERVICE_URL = process.env.SMTP_SERVICE_URL || "";
+const SMTP_API_KEY = process.env.SMTP_API_KEY || "";
 const SMTP_HOST = process.env.SMTP_HOST || "localhost";
 const SMTP_PORT = parseInt(process.env.SMTP_PORT || "587", 10);
 const SMTP_USER = process.env.SMTP_USER || "";
@@ -13,7 +14,7 @@ async function sendMail(to: string, subject: string, html: string) {
     const res = await fetch(SMTP_SERVICE_URL + "/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM_EMAIL, to, subject, html }),
+      body: JSON.stringify({ from: FROM_EMAIL, to, subject, html, apiKey: SMTP_API_KEY }),
     });
     if (!res.ok) {
       const text = await res.text().catch(() => "Unknown error");
