@@ -34,6 +34,7 @@ export default function Header() {
   const router = useRouter();
   const [settings, setSettings] = useState<SiteSettingsData>({ phone: "", workHours: "ПН-СБ 10:00\u201320:00", workHoursWeekend: "ВС: Выходной" });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [userName, setUserName] = useState("");
 
   useEffect(() => {
@@ -42,11 +43,13 @@ export default function Header() {
       const userToken = localStorage.getItem("user_token");
       if (adminToken) {
         setIsLoggedIn(true);
+        setIsAdmin(true);
         setUserName("Админ");
         return;
       }
       if (userToken) {
         setIsLoggedIn(true);
+        setIsAdmin(false);
         try {
           const res = await fetch("/api/user/profile", { headers: { Authorization: `Bearer ${userToken}` } });
           if (res.ok) {
@@ -63,6 +66,7 @@ export default function Header() {
         return;
       }
       setIsLoggedIn(false);
+      setIsAdmin(false);
       setUserName("");
     };
     checkAuth();
@@ -158,7 +162,7 @@ export default function Header() {
             {settings.phone && (
               <a href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`} className="hover:text-white/80 transition-colors">{settings.phone}</a>
             )}
-            <Link href={isLoggedIn ? "/account" : "/account"} className="hover:text-white/80 transition-colors flex items-center gap-1">
+            <Link href={isAdmin ? "/admin" : "/account"} className="hover:text-white/80 transition-colors flex items-center gap-1">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
@@ -228,7 +232,7 @@ export default function Header() {
 
           {/* Action icons */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link href="/account" className="flex flex-col items-center text-text-gray hover:text-primary transition-colors">
+            <Link href={isAdmin ? "/admin" : "/account"} className="flex flex-col items-center text-text-gray hover:text-primary transition-colors">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
@@ -311,7 +315,7 @@ export default function Header() {
               <Link href="/about" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>О компании</Link>
               <Link href="/about#contacts" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Контакты</Link>
               <div className="border-t border-border my-2" />
-              <Link href="/account" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors flex items-center gap-2" onClick={() => setMenuOpen(false)}>
+              <Link href={isAdmin ? "/admin" : "/account"} className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors flex items-center gap-2" onClick={() => setMenuOpen(false)}>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                 {isLoggedIn ? (userName || "Личный кабинет") : "Войти"}
               </Link>
