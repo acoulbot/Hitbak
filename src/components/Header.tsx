@@ -34,9 +34,37 @@ export default function Header() {
   const router = useRouter();
   const [settings, setSettings] = useState<SiteSettingsData>({ phone: "", workHours: "ПН-СБ 10:00\u201320:00", workHoursWeekend: "ВС: Выходной" });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userName, setUserName] = useState("");
 
   useEffect(() => {
-    const checkAuth = () => setIsLoggedIn(!!localStorage.getItem("user_token"));
+    const checkAuth = async () => {
+      const adminToken = localStorage.getItem("admin_token");
+      const userToken = localStorage.getItem("user_token");
+      if (adminToken) {
+        setIsLoggedIn(true);
+        setUserName("Админ");
+        return;
+      }
+      if (userToken) {
+        setIsLoggedIn(true);
+        try {
+          const res = await fetch("/api/user/profile", { headers: { Authorization: `Bearer ${userToken}` } });
+          if (res.ok) {
+            const data = await res.json();
+            setUserName(data.name || data.email?.split("@")[0] || "");
+          } else {
+            localStorage.removeItem("user_token");
+            setIsLoggedIn(false);
+            setUserName("");
+          }
+        } catch {
+          setUserName("");
+        }
+        return;
+      }
+      setIsLoggedIn(false);
+      setUserName("");
+    };
     checkAuth();
     window.addEventListener("auth-changed", checkAuth);
     return () => window.removeEventListener("auth-changed", checkAuth);
@@ -130,6 +158,12 @@ export default function Header() {
             {settings.phone && (
               <a href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`} className="hover:text-white/80 transition-colors">{settings.phone}</a>
             )}
+            <Link href={isLoggedIn ? "/account" : "/account"} className="hover:text-white/80 transition-colors flex items-center gap-1">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              {isLoggedIn ? userName || "Кабинет" : "Войти"}
+            </Link>
           </div>
         </div>
       </div>
@@ -198,7 +232,7 @@ export default function Header() {
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
-              <span className="text-[10px] sm:text-xs mt-0.5">{isLoggedIn ? "Кабинет" : "Войти"}</span>
+              <span className="text-[10px] sm:text-xs mt-0.5 max-w-[60px] truncate">{isLoggedIn ? (userName || "Кабинет") : "Войти"}</span>
             </Link>
             <Link href="/cart" id="cart-icon" className="flex flex-col items-center text-text-gray hover:text-primary transition-colors relative">
               <div className={`relative ${cartSwing ? "animate-cart-swing" : ""}`}>
@@ -277,7 +311,10 @@ export default function Header() {
               <Link href="/about" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>О компании</Link>
               <Link href="/about#contacts" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Контакты</Link>
               <div className="border-t border-border my-2" />
-              <Link href="/account" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>{isLoggedIn ? "Личный кабинет" : "Войти"}</Link>
+              <Link href="/account" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors flex items-center gap-2" onClick={() => setMenuOpen(false)}>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                {isLoggedIn ? (userName || "Личный кабинет") : "Войти"}
+              </Link>
               <Link href="/cart" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Корзина</Link>
               <div className="border-t border-border my-2" />
             </nav>

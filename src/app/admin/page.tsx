@@ -431,12 +431,13 @@ export default function AdminPage() {
     if (res.ok) {
       setToken(data.token);
       localStorage.setItem("admin_token", data.token);
+      window.dispatchEvent(new Event("auth-changed"));
     } else {
       setLoginError(data.error);
     }
   };
 
-  const logout = () => { setToken(""); localStorage.removeItem("admin_token"); };
+  const logout = () => { setToken(""); localStorage.removeItem("admin_token"); window.dispatchEvent(new Event("auth-changed")); };
 
   // Category CRUD
   const uploadCatIcon = async (file: File) => {
