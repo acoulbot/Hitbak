@@ -33,6 +33,14 @@ export default function Header() {
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const router = useRouter();
   const [settings, setSettings] = useState<SiteSettingsData>({ phone: "", workHours: "ПН-СБ 10:00\u201320:00", workHoursWeekend: "ВС: Выходной" });
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const checkAuth = () => setIsLoggedIn(!!localStorage.getItem("user_token"));
+    checkAuth();
+    window.addEventListener("auth-changed", checkAuth);
+    return () => window.removeEventListener("auth-changed", checkAuth);
+  }, []);
 
   useEffect(() => {
     fetch("/api/site-settings").then(r => r.json()).then(d => {
@@ -190,7 +198,7 @@ export default function Header() {
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
-              <span className="text-[10px] sm:text-xs mt-0.5">Кабинет</span>
+              <span className="text-[10px] sm:text-xs mt-0.5">{isLoggedIn ? "Кабинет" : "Войти"}</span>
             </Link>
             <Link href="/cart" id="cart-icon" className="flex flex-col items-center text-text-gray hover:text-primary transition-colors relative">
               <div className={`relative ${cartSwing ? "animate-cart-swing" : ""}`}>
@@ -269,7 +277,7 @@ export default function Header() {
               <Link href="/about" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>О компании</Link>
               <Link href="/about#contacts" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Контакты</Link>
               <div className="border-t border-border my-2" />
-              <Link href="/account" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Личный кабинет</Link>
+              <Link href="/account" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>{isLoggedIn ? "Личный кабинет" : "Войти"}</Link>
               <Link href="/cart" className="text-text-dark hover:text-primary hover:bg-bg-light py-2.5 px-3 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>Корзина</Link>
               <div className="border-t border-border my-2" />
             </nav>
