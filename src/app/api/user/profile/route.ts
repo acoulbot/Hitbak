@@ -10,10 +10,11 @@ export async function GET(request: Request) {
 
   const user = await prisma.user.findUnique({
     where: { id: payload.id },
-    select: { id: true, email: true, name: true, lastName: true, phone: true, address: true, zipCode: true, region: true, city: true, street: true, building: true, apartment: true, createdAt: true },
+    select: { id: true, email: true, name: true, lastName: true, phone: true, address: true, zipCode: true, region: true, city: true, street: true, building: true, apartment: true, createdAt: true, password: true },
   });
   if (!user) return Response.json({ error: "Пользователь не найден" }, { status: 404 });
-  return Response.json(user);
+  const { password: _pw, ...safeUser } = user;
+  return Response.json({ ...safeUser, hasPassword: !!_pw });
 }
 
 export async function PUT(request: Request) {
@@ -46,15 +47,19 @@ export async function PUT(request: Request) {
   }
 
   if (newPassword) {
-    if (!currentPassword) {
-      return Response.json({ error: "Введите текущий пароль" }, { status: 400 });
-    }
     if (newPassword.length < 6) {
-      return Response.json({ error: "Новый пароль должен быть минимум 6 символов" }, { status: 400 });
+      return Response.json({ error: "Пароль должен быть минимум 6 символов" }, { status: 400 });
     }
     const user = await prisma.user.findUnique({ where: { id: payload.id } });
-    if (!user || !(await bcrypt.compare(currentPassword, user.password))) {
-      return Response.json({ error: "Неверный текущий пароль" }, { status: 400 });
+    if (!user) return Response.json({ error: "Пользователь не найден" }, { status: 404 });
+    // If user already has a password, require current password to change
+    if (user.password) {
+      if (!currentPassword) {
+        return Response.json({ error: "Введите текущий пароль" }, { status: 400 });
+      }
+      if (!(await bcrypt.compare(currentPassword, user.password))) {
+        return Response.json({ error: "Неверный текущий пароль" }, { status: 400 });
+      }
     }
     data.password = await bcrypt.hash(newPassword, 10);
   }
