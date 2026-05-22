@@ -11,10 +11,14 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "acoulbot@gmail.ru";
 
 async function sendMail(to: string, subject: string, html: string) {
   if (SMTP_SERVICE_URL) {
-    const res = await fetch(SMTP_SERVICE_URL + "/send", {
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (SMTP_API_KEY) {
+      headers["Authorization"] = `Bearer ${SMTP_API_KEY}`;
+    }
+    const res = await fetch(SMTP_SERVICE_URL + "/api/emails", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM_EMAIL, to, subject, html, apiKey: SMTP_API_KEY }),
+      headers,
+      body: JSON.stringify({ from_email: FROM_EMAIL, to, subject, html }),
     });
     if (!res.ok) {
       const text = await res.text().catch(() => "Unknown error");
