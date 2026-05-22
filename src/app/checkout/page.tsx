@@ -52,6 +52,24 @@ export default function CheckoutPage() {
   useEffect(() => {
     const cart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
     startTransition(() => setItems(cart));
+
+    // Auto-fill from user profile if logged in
+    const token = localStorage.getItem("user_token");
+    if (token) {
+      fetch("/api/user/profile", { headers: { Authorization: `Bearer ${token}` } })
+        .then(r => r.ok ? r.json() : null)
+        .then(user => {
+          if (user) {
+            setForm(f => ({
+              ...f,
+              firstName: user.name || f.firstName,
+              lastName: user.lastName || f.lastName,
+              phone: user.phone || f.phone,
+              email: user.email || f.email,
+            }));
+          }
+        }).catch(() => {});
+    }
   }, []);
 
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -106,9 +124,12 @@ export default function CheckoutPage() {
 
     setLoading(true);
     try {
+      const userToken = localStorage.getItem("user_token");
+      const fetchHeaders: Record<string, string> = { "Content-Type": "application/json" };
+      if (userToken) fetchHeaders["Authorization"] = `Bearer ${userToken}`;
       const res = await fetch("/api/quick-order", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: fetchHeaders,
         body: JSON.stringify({
           name: `${form.lastName} ${form.firstName} ${form.middleName}`.trim(),
           phone: form.phone,
@@ -144,9 +165,14 @@ export default function CheckoutPage() {
               <h1 className="text-2xl font-bold text-text-dark mb-2">Заявка отправлена!</h1>
               <p className="text-text-gray mb-4">Мы свяжемся с вами для подтверждения заказа</p>
               <p className="text-sm text-text-gray mb-6">Проверьте почту {form.email}</p>
-              <Link href="/catalog" className="inline-block bg-primary text-white px-6 py-2.5 rounded-lg hover:bg-primary-dark font-medium">
-                Продолжить покупки
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link href="/account" className="inline-block bg-primary text-white px-6 py-2.5 rounded-lg hover:bg-primary-dark font-medium">
+                  Мои заказы
+                </Link>
+                <Link href="/catalog" className="inline-block border border-primary text-primary px-6 py-2.5 rounded-lg hover:bg-primary/5 font-medium">
+                  Продолжить покупки
+                </Link>
+              </div>
             </div>
           </div>
         </main>

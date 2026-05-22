@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { sendVerificationCode } from "@/lib/resend";
+import { sendVerificationCode } from "@/lib/email";
 
 function generateCode(): string {
   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -7,7 +7,7 @@ function generateCode(): string {
 
 export async function POST(request: Request) {
   try {
-    const { action, email, code, password } = await request.json();
+    const { action, email, code } = await request.json();
 
     if (action === "send-code") {
       if (!email || !email.includes("@")) {
@@ -46,11 +46,6 @@ export async function POST(request: Request) {
       }
 
       await prisma.emailVerification.deleteMany({ where: { email } });
-
-      if (!password || password.length < 6) {
-        return Response.json({ error: "Пароль должен быть минимум 6 символов" }, { status: 400 });
-      }
-
       return Response.json({ verified: true });
     }
 
