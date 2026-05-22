@@ -103,9 +103,10 @@ interface Order {
 
 const statusLabels: Record<string, string> = {
   new: "Новый",
-  processing: "В обработке",
-  shipped: "Отправлен",
-  delivered: "Доставлен",
+  confirmed: "Подтверждён",
+  assembling: "Собирается",
+  shipping: "Доставляется",
+  delivered: "Выполнен",
   cancelled: "Отменён",
 };
 

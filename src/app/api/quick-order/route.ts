@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { verifyToken, getTokenFromRequest } from "@/lib/auth";
+import { sendOrderConfirmationToClient, sendOrderNotificationToAdmin } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-  const { name, phone, email, comment, items, productId, productName, quantity } = body;
+  const { name, phone, email, comment, items, productId, productName, quantity, total } = body;
 
   if (!name || !phone) {
     return NextResponse.json({ error: "Имя и телефон обязательны" }, { status: 400 });
@@ -24,25 +26,67 @@ export async function POST(req: NextRequest) {
 
   const extra = [email ? `Email: ${email}` : "", comment || ""].filter(Boolean).join(" | ");
 
+  // Check if user is authenticated
+  const token = getTokenFromRequest(req);
+  let userId: string | null = null;
+  if (token) {
+    const payload = verifyToken(token);
+    if (payload && payload.role === "user") userId = payload.id;
+  }
+
+  // If user is not logged in but provided email, try to find/create user
+  if (!userId && email) {
+    const existingUser = await prisma.user.findUnique({ where: { email } });
+    if (existingUser) userId = existingUser.id;
+  }
+
   if (items && Array.isArray(items) && items.length > 0) {
-    const itemsText = items.map((i: { name: string; quantity: number }) => `${i.name} x${i.quantity}`).join("; ");
-    const order = await prisma.quickOrder.create({
+    const quickOrder = await prisma.quickOrder.create({
       data: {
         name: extra ? `${name} [${extra}]` : name,
         phone,
         productId: "cart-order",
-        productName: itemsText,
+        productName: items.map((i: { name: string; quantity: number }) => `${i.name} x${i.quantity}`).join("; "),
         quantity: items.reduce((s: number, i: { quantity: number }) => s + i.quantity, 0),
       },
     });
-    return NextResponse.json({ success: true, id: order.id });
+
+    // Also create a proper Order if user is identified
+    if (userId) {
+      const orderTotal = total || items.reduce((s: number, i: { price: number; quantity: number }) => s + i.price * i.quantity, 0);
+      const order = await prisma.order.create({
+        data: {
+          userId,
+          total: orderTotal,
+          name,
+          phone,
+          address: "",
+          comment: comment || "",
+          items: {
+            create: items.map((i: { productId: string; quantity: number; price: number }) => ({
+              productId: i.productId,
+              quantity: i.quantity,
+              price: i.price,
+            })),
+          },
+        },
+        include: { items: { include: { product: true } } },
+      });
+
+      if (email) {
+        sendOrderConfirmationToClient(email, order);
+        sendOrderNotificationToAdmin(order, email);
+      }
+    }
+
+    return NextResponse.json({ success: true, id: quickOrder.id });
   }
 
   if (!productId) {
     return NextResponse.json({ error: "Товар или корзина обязательны" }, { status: 400 });
   }
 
-  const order = await prisma.quickOrder.create({
+  const quickOrder = await prisma.quickOrder.create({
     data: {
       name: extra ? `${name} [${extra}]` : name,
       phone,
@@ -52,5 +96,31 @@ export async function POST(req: NextRequest) {
     },
   });
 
-  return NextResponse.json({ success: true, id: order.id });
+  // Also create a proper Order for single product if user is identified
+  if (userId && productId !== "cart-order") {
+    const product = await prisma.product.findUnique({ where: { id: productId } });
+    if (product) {
+      const order = await prisma.order.create({
+        data: {
+          userId,
+          total: product.price * (quantity || 1),
+          name,
+          phone,
+          address: "",
+          comment: comment || "",
+          items: {
+            create: [{ productId, quantity: quantity || 1, price: product.price }],
+          },
+        },
+        include: { items: { include: { product: true } } },
+      });
+
+      if (email) {
+        sendOrderConfirmationToClient(email, order);
+        sendOrderNotificationToAdmin(order, email);
+      }
+    }
+  }
+
+  return NextResponse.json({ success: true, id: quickOrder.id });
 }
