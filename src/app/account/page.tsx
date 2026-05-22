@@ -199,6 +199,7 @@ export default function AccountPage() {
       if (authRes.ok) {
         setToken(authData.token);
         localStorage.setItem("user_token", authData.token);
+        window.dispatchEvent(new Event("auth-changed"));
       } else {
         setLoginError(authData.error);
       }
@@ -211,6 +212,7 @@ export default function AccountPage() {
   const logout = () => {
     setToken("");
     localStorage.removeItem("user_token");
+    window.dispatchEvent(new Event("auth-changed"));
     setProfile(null);
     setOrders([]);
     setCodeSent(false);
