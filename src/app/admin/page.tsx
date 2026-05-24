@@ -1985,20 +1985,31 @@ function AnalyticsPanel({ token }: { token: string }) {
           )}
 
           <div className="bg-bg-white rounded-xl border border-border p-5">
-            <h3 className="font-bold text-text-dark mb-2">Яндекс.Метрика и Google Analytics</h3>
-            <p className="text-sm text-text-gray mb-3">
-              Для детальной аналитики используйте внешние сервисы:
+            <h3 className="font-bold text-text-dark mb-2">Яндекс.Метрика</h3>
+            <div className="mb-4">
+              <iframe
+                src="https://informer.yandex.ru/informer/109326305/3_0_FFFFFFFF_EFEFEFFF_0_pageviews+visitors"
+                style={{ width: "100%", height: 120, border: 0 }}
+                title="Яндекс.Метрика"
+              />
+            </div>
+            <p className="text-xs text-text-gray mb-3">
+              Если информер не отображается — включите публичный доступ к статистике в{" "}
+              <a href="https://metrika.yandex.ru/dashboard?id=109326305" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                настройках Яндекс.Метрики
+              </a>{" "}
+              → Настройка → Доступ → Публичный доступ к статистике.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="https://metrika.yandex.ru/dashboard?id=109025489" target="_blank" rel="noopener noreferrer"
+              <a href="https://metrika.yandex.ru/dashboard?id=109326305" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-bg-light border border-border rounded-lg text-sm text-text-dark hover:text-primary hover:border-primary transition-colors">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-                Яндекс.Метрика
+                Открыть Яндекс.Метрику
               </a>
-              <a href="https://analytics.google.com/analytics/web/#/report-home/a0p0" target="_blank" rel="noopener noreferrer"
+              <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-bg-light border border-border rounded-lg text-sm text-text-dark hover:text-primary hover:border-primary transition-colors">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12s4.48 10 10 10 10-4.48 10-10z"/></svg>
-                Google Analytics
+                Открыть Google Analytics
               </a>
             </div>
           </div>
