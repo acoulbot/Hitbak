@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyToken, getTokenFromRequest } from "@/lib/auth";
-import { sendOrderConfirmationToClient, sendOrderNotificationToAdmin } from "@/lib/email";
+import { sendOrderConfirmationToClient, sendOrderNotificationToAdmin, sendQuickOrderNotificationToAdmin } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -75,8 +75,17 @@ export async function POST(req: NextRequest) {
 
       if (email) {
         sendOrderConfirmationToClient(email, order);
-        sendOrderNotificationToAdmin(order, email);
       }
+      sendOrderNotificationToAdmin(order, email || "не указан");
+    } else {
+      // Guest order — still notify admin
+      sendQuickOrderNotificationToAdmin(
+        quickOrder,
+        email || undefined,
+        comment || undefined,
+        items as { name: string; quantity: number; price: number }[],
+        total || undefined,
+      );
     }
 
     return NextResponse.json({ success: true, id: quickOrder.id });
@@ -117,9 +126,18 @@ export async function POST(req: NextRequest) {
 
       if (email) {
         sendOrderConfirmationToClient(email, order);
-        sendOrderNotificationToAdmin(order, email);
       }
+      sendOrderNotificationToAdmin(order, email || "не указан");
     }
+  } else if (!userId) {
+    // Guest single product order — notify admin
+    sendQuickOrderNotificationToAdmin(
+      quickOrder,
+      email || undefined,
+      comment || undefined,
+      undefined,
+      undefined,
+    );
   }
 
   return NextResponse.json({ success: true, id: quickOrder.id });
