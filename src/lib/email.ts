@@ -9,6 +9,7 @@ const SMTP_PASS = process.env.SMTP_PASS || "";
 const MAIL_FROM_RAW = process.env.MAIL_FROM || "ТАБАКОТОП <noreply@tabakotop.ru>";
 const FROM_EMAIL = MAIL_FROM_RAW.includes("<") ? MAIL_FROM_RAW.match(/<(.+?)>/)?.[1] || MAIL_FROM_RAW : MAIL_FROM_RAW;
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "acoulbot@gmail.ru";
+const ORDER_NOTIFY_EMAIL = process.env.ORDER_NOTIFY_EMAIL || "s4810769@ya.ru";
 
 async function sendMail(to: string, subject: string, html: string) {
   if (SMTP_SERVICE_URL) {
@@ -139,7 +140,7 @@ export async function sendVerificationCode(email: string, code: string) {
 export async function sendOrderNotificationToAdmin(order: OrderEmailData, customerEmail: string) {
   try {
     await sendMail(
-      ADMIN_EMAIL,
+      ORDER_NOTIFY_EMAIL,
       `Новый заказ #${order.id.slice(0, 8)} — ${order.total.toLocaleString("ru-RU")} ₽`,
       emailWrapper(`
         <div style="background: #dbeafe; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;">
@@ -169,6 +170,66 @@ export async function sendOrderConfirmationToClient(email: string, order: OrderE
     );
   } catch (err) {
     console.error("Failed to send client order confirmation:", err);
+  }
+}
+
+interface QuickOrderData {
+  id: string;
+  name: string;
+  phone: string;
+  productName: string;
+  quantity: number;
+  createdAt: string | Date;
+}
+
+export async function sendQuickOrderNotificationToAdmin(
+  quickOrder: QuickOrderData,
+  email?: string,
+  comment?: string,
+  items?: { name: string; quantity: number; price: number }[],
+  total?: number,
+) {
+  try {
+    const itemsHtml = items && items.length > 0
+      ? `<table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+          <thead>
+            <tr style="border-bottom: 2px solid #e2e8f0;">
+              <th style="padding: 8px 0; text-align: left; color: #64748b; font-size: 13px;">Товар</th>
+              <th style="padding: 8px 0; text-align: center; color: #64748b; font-size: 13px;">Кол-во</th>
+              <th style="padding: 8px 0; text-align: right; color: #64748b; font-size: 13px;">Сумма</th>
+            </tr>
+          </thead>
+          <tbody>${items.map(i => `
+            <tr>
+              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; color: #334155;">${i.name}</td>
+              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; color: #64748b; text-align: center;">${i.quantity}</td>
+              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; color: #334155; text-align: right;">${(i.price * i.quantity).toLocaleString("ru-RU")} ₽</td>
+            </tr>
+          `).join("")}</tbody>
+        </table>`
+      : `<p style="color: #334155; font-size: 14px;"><strong>Товар:</strong> ${quickOrder.productName}</p>
+         <p style="color: #334155; font-size: 14px;"><strong>Кол-во:</strong> ${quickOrder.quantity}</p>`;
+
+    const totalHtml = total
+      ? `<p style="font-size: 18px; font-weight: bold; color: #8B5E3C; text-align: right;">Итого: ${total.toLocaleString("ru-RU")} ₽</p>`
+      : "";
+
+    await sendMail(
+      ORDER_NOTIFY_EMAIL,
+      `Новый заказ от ${quickOrder.name} — ТАБАКОТОП`,
+      emailWrapper(`
+        <div style="background: #dbeafe; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;">
+          <p style="color: #1e40af; font-size: 14px; margin: 0; font-weight: bold;">📦 Новый заказ от ${quickOrder.name}</p>
+          <p style="color: #1e40af; font-size: 13px; margin: 4px 0 0;">Телефон: ${quickOrder.phone}${email ? " | Email: " + email : ""}</p>
+        </div>
+        <p style="color: #64748b; font-size: 14px;">Дата: ${new Date(quickOrder.createdAt).toLocaleString("ru-RU")}</p>
+        ${itemsHtml}
+        ${totalHtml}
+        ${comment ? `<p style="color: #334155; font-size: 14px;"><strong>Комментарий:</strong> ${comment}</p>` : ""}
+      `),
+    );
+  } catch (err) {
+    console.error("Failed to send quick order admin notification:", err);
   }
 }
 
