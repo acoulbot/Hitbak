@@ -1,18 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import jwt from "jsonwebtoken";
-
-const SECRET = process.env.JWT_SECRET || "tophit-secret-key-2024";
+import { verifyToken, getTokenFromRequest } from "@/lib/auth";
 
 function getUserId(req: NextRequest): string | null {
-  const auth = req.headers.get("authorization");
-  if (!auth) return null;
-  try {
-    const decoded = jwt.verify(auth.replace("Bearer ", ""), SECRET) as { userId: string };
-    return decoded.userId;
-  } catch {
-    return null;
-  }
+  const token = getTokenFromRequest(req);
+  if (!token) return null;
+  const payload = verifyToken(token);
+  if (!payload || payload.role !== "user") return null;
+  return payload.id;
 }
 
 export async function POST(req: NextRequest) {

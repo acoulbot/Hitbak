@@ -22,13 +22,11 @@ export async function POST(req: NextRequest) {
       data: { resetToken, resetExpires },
     });
 
-    // In production, send email with reset link
+    // TODO: send email with reset link/token
 
     return NextResponse.json({
       success: true,
-      message: "Код восстановления сгенерирован. Введите его ниже.",
-      // In dev mode, return token; remove in production
-      resetToken,
+      message: "Если email зарегистрирован, инструкция отправлена",
     });
   }
 

@@ -17,6 +17,10 @@ export async function GET(
   const { path: segments } = await params;
   const fileName = segments.join("/");
 
+  if (fileName.includes("..")) {
+    return new Response("Forbidden", { status: 403 });
+  }
+
   const ext = path.extname(fileName).toLowerCase();
   if (!MIME_TYPES[ext]) {
     return new Response("Not found", { status: 404 });

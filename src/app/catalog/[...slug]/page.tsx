@@ -1,10 +1,12 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TobaccoWarning from "@/components/TobaccoWarning";
 import ProductCard from "@/components/ProductCard";
 import CatalogFilters from "@/components/CatalogFilters";
 import Pagination, { PER_PAGE } from "@/components/Pagination";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { sanitizeHtml } from "@/lib/sanitize";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -179,7 +181,7 @@ async function CategoryContent({
       <h1 className="text-2xl font-bold text-text-dark mb-6">{category.name}</h1>
 
       {category.seoText && (
-        <div className="text-text-gray text-sm leading-relaxed mb-6 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: category.seoText }} />
+        <div className="text-text-gray text-sm leading-relaxed mb-6 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(category.seoText) }} />
       )}
 
       {category.children.length > 0 && (
@@ -289,6 +291,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           <Suspense fallback={<div className="text-center py-12 text-text-gray">Загрузка...</div>}>
             <CategoryContent slugSegments={slug} searchParams={resolvedParams} />
           </Suspense>
+
+          <div className="mt-6">
+            <TobaccoWarning />
+          </div>
         </div>
       </main>
       <Footer />

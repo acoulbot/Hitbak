@@ -1,7 +1,14 @@
 import { prisma } from "@/lib/prisma";
+import { rateLimit, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const rl = rateLimit(`callback:${ip}`, 5, 60 * 60 * 1000);
+    if (!rl.ok) {
+      return Response.json({ error: "Слишком много запросов. Попробуйте через час." }, { status: 429 });
+    }
+
     const { name, phone } = await request.json();
 
     if (!name || !name.trim()) {

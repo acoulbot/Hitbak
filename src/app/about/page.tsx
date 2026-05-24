@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
+import { sanitizeHtml } from "@/lib/sanitize";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -48,7 +49,7 @@ export default async function AboutPage() {
             </div>
 
             {aboutPage?.content ? (
-              <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: aboutPage.content }} />
+              <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(aboutPage.content) }} />
             ) : (
               <div className="text-text-gray leading-relaxed space-y-4">
                 <p className="text-lg text-text-dark">
@@ -90,7 +91,7 @@ export default async function AboutPage() {
           <div className="bg-bg-white rounded-xl border border-border p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
             <h2 className="text-lg sm:text-xl font-bold text-text-dark mb-3 sm:mb-4">{aboutPage?.title || "О нас"}</h2>
             {aboutPage?.content ? (
-              <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: aboutPage.content }} />
+              <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(aboutPage.content) }} />
             ) : (
               <div className="text-text-gray leading-relaxed space-y-4">
                 <p>
@@ -107,7 +108,7 @@ export default async function AboutPage() {
           <div className="bg-bg-white rounded-xl border border-border p-4 sm:p-6 md:p-8 mb-6 sm:mb-8" id="delivery">
             <h2 className="text-lg sm:text-xl font-bold text-text-dark mb-2">{deliveryPage?.title || "Доставка"}</h2>
             {deliveryPage?.content ? (
-              <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: deliveryPage.content }} />
+              <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(deliveryPage.content) }} />
             ) : (
               <>
                 <p className="text-text-gray mb-6">Мы заботимся о том, чтобы ваш заказ был доставлен быстро и надёжно. Отправляем по всей России.</p>
@@ -183,7 +184,7 @@ export default async function AboutPage() {
           <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 sm:p-6 md:p-8" id="contacts">
             <h2 className="text-lg sm:text-xl font-bold text-text-dark mb-4 sm:mb-6">{contactsPage?.title || "Контакты"}</h2>
             {contactsPage?.content ? (
-              <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: contactsPage.content }} />
+              <div className="text-text-gray leading-relaxed space-y-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(contactsPage.content) }} />
             ) : (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">

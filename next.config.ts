@@ -6,9 +6,11 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
+  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mc.yandex.ru https://*.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://mc.yandex.ru; font-src 'self'; frame-ancestors 'self';" },
 ];
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   compress: true,
   headers: async () => [
     {

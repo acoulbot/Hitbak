@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { showToast } from "@/components/Toast";
 
 interface ProductCardProps {
@@ -34,7 +34,15 @@ export default function ProductCard({
   isFeatured,
 }: ProductCardProps) {
   const [added, setAdded] = useState(false);
+  const [blurred, setBlurred] = useState(true);
   const cartBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (localStorage.getItem("age_verified") === "true") setBlurred(false);
+    const handler = () => setBlurred(false);
+    window.addEventListener("age-verified", handler);
+    return () => window.removeEventListener("age-verified", handler);
+  }, []);
 
   const addToCart = () => {
     const cart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
@@ -75,7 +83,7 @@ export default function ProductCard({
         <Link href={`/product/${slug}`} className="block">
           <div className="relative aspect-square mb-2 sm:mb-3 bg-bg-light rounded-lg flex items-center justify-center overflow-hidden">
             {image ? (
-              <Image src={image} alt={name} fill className="object-contain p-2 transition-transform duration-400 group-hover:scale-110" />
+              <Image src={image} alt={name} fill className={`object-contain p-2 transition-all duration-400 group-hover:scale-110 ${blurred ? "blur-lg" : ""}`} />
             ) : (
               <div className="flex flex-col items-center justify-center text-text-light">
                 <svg className="w-10 h-10 sm:w-12 sm:h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { prisma } from "@/lib/prisma";
+import { sanitizeHtml } from "@/lib/sanitize";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -121,7 +122,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
                 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5
                 [&_p]:mb-3 [&_li]:mb-1 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mb-3 [&_h2]:mt-6
                 [&_strong]:font-bold [&_em]:italic"
-                dangerouslySetInnerHTML={{ __html: news.content }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(news.content) }}
               />
             ) : (
               <div className="text-text-dark leading-relaxed whitespace-pre-line">

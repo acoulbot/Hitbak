@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { sendVerificationCode } from "@/lib/email";
+import { rateLimit, getClientIp } from "@/lib/rateLimit";
 
 function generateCode(): string {
   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -7,9 +8,14 @@ function generateCode(): string {
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
     const { action, email, code } = await request.json();
 
     if (action === "send-code") {
+      const rl = rateLimit(`send-code:${ip}`, 5, 10 * 60 * 1000);
+      if (!rl.ok) {
+        return Response.json({ error: "Слишком много запросов. Попробуйте позже." }, { status: 429 });
+      }
       if (!email || !email.includes("@")) {
         return Response.json({ error: "Укажите корректный email" }, { status: 400 });
       }
@@ -27,6 +33,10 @@ export async function POST(request: Request) {
     }
 
     if (action === "verify-code") {
+      const rl = rateLimit(`verify-code:${ip}:${email}`, 5, 10 * 60 * 1000);
+      if (!rl.ok) {
+        return Response.json({ error: "Слишком много попыток. Запросите новый код." }, { status: 429 });
+      }
       if (!email || !code) {
         return Response.json({ error: "Укажите email и код" }, { status: 400 });
       }

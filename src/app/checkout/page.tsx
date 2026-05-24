@@ -2,6 +2,7 @@
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TobaccoWarning from "@/components/TobaccoWarning";
 import Link from "next/link";
 import { useState, useEffect, startTransition } from "react";
 
@@ -48,6 +49,7 @@ export default function CheckoutPage() {
   const [orderId, setOrderId] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [consent, setConsent] = useState(false);
 
   useEffect(() => {
     const cart = JSON.parse(localStorage.getItem("guest_cart") || "[]");
@@ -259,10 +261,25 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                <button onClick={handleSubmit} disabled={loading || items.length === 0}
-                  className="w-full mt-4 bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transition-colors font-medium disabled:opacity-50">
+                <label className="flex items-start gap-2 mt-4 cursor-pointer">
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-1 w-4 h-4 accent-primary rounded" />
+                  <span className="text-xs text-text-gray leading-tight">
+                    Я даю согласие на обработку моих персональных данных в соответствии с{" "}
+                    <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary-dark">
+                      Политикой конфиденциальности
+                    </Link>
+                  </span>
+                </label>
+
+                <button onClick={handleSubmit} disabled={loading || items.length === 0 || !consent}
+                  className="w-full mt-3 bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transition-colors font-medium disabled:opacity-50">
                   {loading ? "Отправка..." : "Оформить заказ"}
                 </button>
+
+                <div className="mt-4">
+                  <TobaccoWarning />
+                </div>
               </div>
             </div>
 

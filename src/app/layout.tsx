@@ -3,6 +3,8 @@ import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import ClientShell from "@/components/ClientShell";
 import MessengerButton from "@/components/MessengerButton";
+import AgeGate from "@/components/AgeGate";
+import CookieConsent from "@/components/CookieConsent";
 import { getSiteSettings } from "@/lib/siteSettings";
 
 const inter = Inter({
@@ -131,8 +133,10 @@ export default async function RootLayout({
             }),
           }}
         />
+        <AgeGate />
         {children}
         <ClientShell />
+        <CookieConsent />
         <MessengerButton whatsapp={settings.whatsapp} telegram={settings.telegram} />
       </body>
     </html>
