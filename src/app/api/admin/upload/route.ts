@@ -1,5 +1,6 @@
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
+import sharp from "sharp";
 import { verifyToken, getTokenFromRequest } from "@/lib/auth";
 
 function checkAdmin(request: Request): boolean {
@@ -8,6 +9,8 @@ function checkAdmin(request: Request): boolean {
   const payload = verifyToken(token);
   return !!payload && payload.role === "admin";
 }
+
+const CONVERTIBLE = new Set([".jpg", ".jpeg", ".png", ".gif"]);
 
 export async function POST(request: Request) {
   if (!checkAdmin(request)) return Response.json({ error: "Нет доступа" }, { status: 401 });
@@ -29,12 +32,21 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
+    const baseName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     const uploadDir = path.join(process.cwd(), "public", "uploads");
-
     await mkdir(uploadDir, { recursive: true });
-    await writeFile(path.join(uploadDir, fileName), buffer);
 
+    if (CONVERTIBLE.has(ext)) {
+      const webpBuffer = await sharp(buffer)
+        .webp({ quality: 82 })
+        .toBuffer();
+      const webpName = `${baseName}.webp`;
+      await writeFile(path.join(uploadDir, webpName), webpBuffer);
+      return Response.json({ url: `/api/uploads/${webpName}` });
+    }
+
+    const fileName = `${baseName}${ext}`;
+    await writeFile(path.join(uploadDir, fileName), buffer);
     return Response.json({ url: `/api/uploads/${fileName}` });
   } catch (err) {
     console.error("Upload error:", err);

@@ -134,6 +134,9 @@ export default async function RootLayout({
           }}
         />
         <AgeGate />
+        <noscript>
+          <style>{`body > *:not([class*="age-gate"]) { filter: blur(20px); pointer-events: none; } body::before { content: "Для доступа к сайту необходимо включить JavaScript и подтвердить возраст (18+)"; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.8); color: white; font-size: 18px; text-align: center; padding: 20px; }`}</style>
+        </noscript>
         {children}
         <ClientShell />
         <CookieConsent />
