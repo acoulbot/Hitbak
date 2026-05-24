@@ -103,12 +103,21 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Tobacco warning */}
+        <div className="border-t border-white/10 mt-8 pt-6">
+          <div className="bg-danger/10 border border-danger/30 rounded-lg p-3 text-center mb-4">
+            <p className="text-xs sm:text-sm text-danger font-medium">
+              Курение вредит вашему здоровью. Минздрав РФ предупреждает. Продажа табачной продукции лицам младше 18 лет запрещена.
+            </p>
+          </div>
+        </div>
+
         {/* Legal info */}
-        <div className="border-t border-white/10 mt-8 pt-6 text-xs text-white/55 space-y-2">
+        <div className="text-xs text-white/55 space-y-2">
           <p>&copy; {new Date().getFullYear()} ТАБАКОТОП. Все права защищены.</p>
           <p className="text-white/45">
             Информация на сайте не является публичной офертой. Изображения товаров могут отличаться от фактического вида.
-            Все цены указаны в рублях. Продажа табачной продукции лицам младше 18 лет запрещена.
+            Все цены указаны в рублях.
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TobaccoWarning from "@/components/TobaccoWarning";
 import ProductCard from "@/components/ProductCard";
 import CatalogFilters from "@/components/CatalogFilters";
 import MobileFilterDrawer from "@/components/MobileFilterDrawer";
@@ -215,6 +216,10 @@ export default async function CatalogPage({ searchParams }: PageProps) {
           <Suspense fallback={<SkeletonProductGrid count={8} />}>
             <CatalogContent searchParams={resolvedParams} />
           </Suspense>
+
+          <div className="mt-6">
+            <TobaccoWarning />
+          </div>
         </div>
       </main>
       <Footer />

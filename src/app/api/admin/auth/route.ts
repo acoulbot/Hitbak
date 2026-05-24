@@ -1,8 +1,15 @@
 import { prisma } from "@/lib/prisma";
 import { signToken, verifyToken, getTokenFromRequest } from "@/lib/auth";
+import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = rateLimit(`admin-auth:${ip}`, 5, 15 * 60 * 1000);
+  if (!rl.ok) {
+    return Response.json({ error: "Слишком много попыток. Попробуйте через 15 минут." }, { status: 429 });
+  }
+
   const { username, password } = await request.json();
 
   if (!username || !password) {

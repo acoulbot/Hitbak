@@ -2,6 +2,7 @@
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TobaccoWarning from "@/components/TobaccoWarning";
 import Link from "next/link";
 import { useState, useEffect, startTransition } from "react";
 
@@ -128,6 +129,9 @@ export default function CartPage() {
               </div>
             </div>
           )}
+          <div className="mt-6">
+            <TobaccoWarning />
+          </div>
         </div>
       </main>
       <Footer />

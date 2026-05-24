@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TobaccoWarning from "@/components/TobaccoWarning";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -327,6 +328,10 @@ export default async function ProductPage({ params }: PageProps) {
         </div>
 
         <RecentlyViewed />
+
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 pb-6">
+          <TobaccoWarning />
+        </div>
       </main>
       <Footer />
     </>
