@@ -1,47 +1,24 @@
 {
-  "name": "tabakotop",
-  "version": "0.1.0",
+  "name": "tabakotop-unified",
+  "version": "1.0.0",
   "private": true,
+  "description": "Интернет-магазин ТАБАКОТОП и встроенная CRM с общей админкой",
+  "engines": { "node": ">=22.13.0 <23" },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "seed": "npx tsx prisma/seed.ts",
-    "seed:synonyms": "npx tsx prisma/seed-synonyms.ts",
-    "rebuild:fts": "npx tsx prisma/rebuild-fts.ts"
-  },
-  "prisma": {
-    "seed": "npx tsx prisma/seed.ts"
-  },
-  "dependencies": {
-    "@prisma/adapter-better-sqlite3": "^7.8.0",
-    "@prisma/client": "^7.8.0",
-    "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^12.9.0",
-    "dotenv": "^17.4.2",
-    "jsonwebtoken": "^9.0.3",
-    "next": "16.2.4",
-    "prisma": "^7.8.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "resend": "^6.12.3",
-    "uuid": "^14.0.0",
-    "xlsx": "^0.18.5"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/better-sqlite3": "^7.6.13",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@types/uuid": "^10.0.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.4",
-    "tailwindcss": "^4",
-    "tsx": "^4.21.0",
-    "typescript": "^5"
+    "postinstall": "node scripts/install.mjs",
+    "dev": "npm --prefix store run dev",
+    "start": "npm --prefix store start",
+    "build": "npm --prefix store run build",
+    "generate": "npm --prefix store run generate",
+    "typecheck": "npm --prefix store run typecheck",
+    "lint": "npm --prefix store run lint && npm --prefix crm run lint",
+    "test": "npm --prefix store run test:integration && npm --prefix crm test",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "verify:production": "node scripts/verify-production.mjs",
+    "db:migrate": "npm --prefix store run db:migrate",
+    "crm:migrate": "npm --prefix store run crm:migrate",
+    "crm:backfill": "npm --prefix store run crm:backfill",
+    "admin:set-password": "npm --prefix store run admin:set-password",
+    "archive": "python scripts/package.py"
   }
 }
